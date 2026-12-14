@@ -20,6 +20,7 @@
 - On-phone app: written into docs/idea.md as next phase only
 
 ## RESUME HERE
+- Build the road check: follow PLAN_ROADCHECK.md from section 9, step 1 (planned, not built)
 - CPU-server accuracy untested (run it plugged in; it heats the laptop)
 - User: test "Use my current location" and allow the permission; upload a real phone video with location on
 - User: submit docs/idea.md on Unstop; film own road; ride test
