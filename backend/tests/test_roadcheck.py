@@ -1,0 +1,90 @@
+"""Standards, rules and API tests for the road check."""
+import pytest
+
+from backend import alignment as al
+from backend import roadcheck as rc
+from backend.tests.roads import road, taps
+
+ORIGIN = (13.0, 80.2)
+END = 150 + 100 * 1.5708  # chainage where the 100 m, 90 degree arc ends
+
+
+def latlon(line, s):
+    """(lat, lon) of the point `s` metres along a fine synthetic line."""
+    return al.to_latlon(al.resample(line, 1.0)[int(s)], ORIGIN)
+
+
+def plan(speed=80, radius=100, features=()):
+    """150 m straight, 90 degree left arc, 500 m straight; features are (kind, chainage)."""
+    line = road(("line", 150), ("arc", radius, 90), ("line", 500))
+    return {"name": "Test", "design_speed_kmh": speed, "terrain": "plain_rolling", "lanes": "two",
+            "road": [al.to_latlon(p, ORIGIN) for p in taps(line)],
+            "features": [{"kind": k, "at": latlon(line, s)} for k, s in features]}
+
+
+def rules(result):
+    return [(f["rule"], f["severity"]) for f in result["findings"] if f["rule"] != "curve_radius"]
+
+
+def test_published_values():
+    assert rc.r_min(50, "plain_rolling") == pytest.approx(89.5, abs=0.1)
+    assert rc.r_min(80, "plain_rolling") == pytest.approx(229.1, abs=0.1)
+    assert rc.r_min(100, "plain_rolling") == pytest.approx(357.9, abs=0.1)
+    assert rc.r_min(50, "hilly") == pytest.approx(78.7, abs=0.1)
+    assert [rc.ssd(v) for v in (50, 80, 100)] == [60, 120, 180]
+    assert rc.ssd_formula(50, 0.37) == pytest.approx(61.4, abs=0.1)
+    assert rc.ssd_formula(100, 0.35) == pytest.approx(182.0, abs=0.1)
+    assert rc.setback(230, 120, 1.75) == pytest.approx(9.59, abs=0.01)
+    assert rc.setback(90, 60, 1.75) == pytest.approx(6.80, abs=0.01)
+    assert rc.setback(90, 60, 0) == pytest.approx(4.95, abs=0.01)
+    assert [rc.safe_speed(r, "plain_rolling") for r in (60, 100)] == [40, 52]
+
+
+def test_sharp_bend_fails():
+    result = rc.check(plan())
+    [bend] = result["bends"]
+    assert bend["status"] == "fail"
+    assert 97 <= bend["radius_m"] <= 103
+    assert 51 <= bend["safe_speed_kmh"] <= 53
+    [finding] = result["findings"]
+    assert (finding["rule"], finding["severity"]) == ("curve_radius", "high")
+
+
+def test_borderline_and_ok_bends():
+    assert rc.check(plan(speed=50, radius=95))["bends"][0]["status"] == "warn"
+    assert rc.check(plan(speed=40))["bends"][0]["status"] == "ok"
+
+
+@pytest.mark.parametrize("s, expected", [
+    (END + 50, [("conflict_near_bend", "medium")]),
+    (150 + 78, [("conflict_near_bend", "high")]),
+    (END + 300, []),
+])
+def test_uturn_near_bend(s, expected):
+    assert rules(rc.check(plan(features=[("uturn", s)]))) == expected
+
+
+def test_feature_off_road():
+    data = plan()
+    x, y = al.to_xy(data["road"][0], ORIGIN)
+    data["features"] = [{"kind": "uturn", "at": al.to_latlon((x + 40, y - 60), ORIGIN)}]
+    assert rules(rc.check(data)) == [("feature_off_road", "info")]
+
+
+def test_school_needs_a_crossing():
+    at = END + 250
+    assert rules(rc.check(plan(features=[("school", at), ("crossing", at + 80)]))) == []
+    assert rules(rc.check(plan(features=[("school", at), ("crossing", at + 150)]))) == [("school_no_crossing", "medium")]
+
+
+def test_sparse_bend_is_unsure():
+    line = road(("line", 150), ("arc", 60, 90), ("line", 150))
+    data = {**plan(), "road": [al.to_latlon(p, ORIGIN) for p in taps(line, every=40)]}
+    result = rc.check(data)
+    assert result["bends"][0]["status"] == "unsure"
+    assert result["warnings"]
+
+
+def test_too_short_road():
+    with pytest.raises(ValueError):
+        rc.check({**plan(), "road": [ORIGIN, (13.00005, 80.2)]})
