@@ -12,11 +12,11 @@ from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, UploadF
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 
-from backend import db, privacy, views
+from backend import db, privacy, roadcheck, views
 from backend.detector import Detector
 from backend.geo import distance_km
 from backend.jobs import PROGRESS, fail_interrupted, process
-from backend.models import Calibration, Location, NewSite
+from backend.models import Calibration, Location, NewSite, RoadPlan
 from backend.video import VideoError, frames, probe
 
 MAX_BYTES = int(os.environ.get("GATI_MAX_MB", "2048")) * 1024**2
@@ -57,6 +57,15 @@ def create_site(site: NewSite) -> dict:
             list(data.values()),
         )
     return require("site", cursor.lastrowid)
+
+
+@app.post("/roadcheck")
+def check_road(plan: RoadPlan) -> dict:
+    """Screen a traced road layout. Stateless: nothing is stored."""
+    try:
+        return roadcheck.check(plan.model_dump())
+    except ValueError as err:
+        raise HTTPException(422, str(err)) from err
 
 
 @app.get("/sites")

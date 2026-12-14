@@ -1,5 +1,5 @@
 """Request bodies, validated at the API boundary."""
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -38,3 +38,24 @@ class Calibration(BaseModel):
         if self.line_a[0] == self.line_a[1] or self.line_b[0] == self.line_b[1]:
             raise ValueError("each line needs two different points")
         return self
+
+
+LatLon = tuple[Annotated[float, Field(ge=-90, le=90)], Annotated[float, Field(ge=-180, le=180)]]
+
+
+class Feature(BaseModel):
+    """A point of interest on a planned road."""
+
+    kind: Literal["uturn", "merge", "crossing", "school"]
+    at: LatLon
+
+
+class RoadPlan(BaseModel):
+    """A hand-traced road layout to be screened."""
+
+    name: str = Field(min_length=2, max_length=120)
+    design_speed_kmh: Literal[20, 25, 30, 40, 50, 60, 65, 80, 100]
+    terrain: Literal["plain_rolling", "hilly"]
+    lanes: Literal["single", "two"]
+    road: list[LatLon] = Field(min_length=2, max_length=2000)
+    features: list[Feature] = Field(default_factory=list, max_length=200)

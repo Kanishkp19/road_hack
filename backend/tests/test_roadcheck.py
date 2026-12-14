@@ -1,7 +1,9 @@
 """Standards, rules and API tests for the road check."""
 import pytest
+from fastapi.testclient import TestClient
 
 from backend import alignment as al
+from backend import app as api
 from backend import roadcheck as rc
 from backend.tests.roads import road, taps
 
@@ -88,3 +90,13 @@ def test_sparse_bend_is_unsure():
 def test_too_short_road():
     with pytest.raises(ValueError):
         rc.check({**plan(), "road": [ORIGIN, (13.00005, 80.2)]})
+
+
+def test_api():
+    client = TestClient(api.app)
+    good = client.post("/roadcheck", json=plan(features=[("uturn", END + 50)]))
+    assert good.status_code == 200
+    assert {"bends", "findings", "design"} <= good.json().keys()
+    for bad in ({"road": [ORIGIN]}, {"design_speed_kmh": 70}, {"road": [ORIGIN, (13.00009, 80.2)]},
+                {"road": [ORIGIN, (95, 80.2)]}):
+        assert client.post("/roadcheck", json={**plan(), **bad}).status_code == 422
