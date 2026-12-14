@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Badge } from "@/components/Badge";
 import { CompareTable } from "@/components/CompareTable";
 import { Fixes } from "@/components/Fixes";
 import { RunList } from "@/components/RunList";
+import { SendLetter } from "@/components/SendLetter";
 import { SitePin } from "@/components/SitePin";
 import { UploadForm } from "@/components/UploadForm";
 import { PLACE_TEXT, ROAD_TEXT } from "@/lib/format";
@@ -32,14 +32,11 @@ export default function SitePage() {
       <section className="card stack"><h2>Before and after</h2><CompareTable siteId={data.id} /></section>
       <div className="split">
         <SitePin site={data} onSaved={reload} />
-        <section className="card stack">
-          <h2>Letter to the committee</h2>
-          <p className="muted">Built from the latest measured video, ready to print or save as PDF.</p>
-          <div className="row">
-            <Link href={`/sites/${data.id}/letter?lang=en`} className="button">Open in English</Link>
-            <Link href={`/sites/${data.id}/letter?lang=hi`} className="button secondary" lang="hi">हिन्दी में खोलें</Link>
-          </div>
-        </section>
+        {data.latest?.stats?.overall.n ? (
+          <SendLetter site={data} stats={data.latest.stats} date={data.latest.created_at.slice(0, 10)} />
+        ) : (
+          <p className="empty">The letter is drafted once a video has measured at least one vehicle.</p>
+        )}
       </div>
     </>
   );

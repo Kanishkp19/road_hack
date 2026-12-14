@@ -10,6 +10,8 @@ log = logging.getLogger("gati")
 # ponytail: one job at a time via a lock; add a worker queue only if uploads become concurrent.
 LOCK = threading.Lock()
 KEEP_RAW = os.environ.get("KEEP_RAW") == "1"
+# Share of each running video already analysed; a queued run has no entry yet.
+PROGRESS: dict[int, float] = {}
 
 
 def fail_interrupted() -> None:
@@ -28,9 +30,11 @@ def process(run_id: int) -> None:
         site = db.one("site", run["site_id"])
         folder = db.run_dir(run_id)
         video = next(folder.glob("video.*"))
+        PROGRESS[run_id] = 0.0
         try:
             result = analyse(
-                video, run["line_a"], run["line_b"], run["distance_m"], site["limit_kmh"], folder
+                video, run["line_a"], run["line_b"], run["distance_m"], site["limit_kmh"], folder,
+                progress=lambda done: PROGRESS.__setitem__(run_id, round(done, 3)),
             )
             _store(run_id, result)
             if not KEEP_RAW:
@@ -38,6 +42,8 @@ def process(run_id: int) -> None:
         except Exception as err:  # the job must end as "failed", never stay "processing"
             log.exception("run %s failed", run_id)
             db.update_run(run_id, status="failed", error=str(err))
+        finally:
+            PROGRESS.pop(run_id, None)
 
 
 def _store(run_id: int, result: dict) -> None:

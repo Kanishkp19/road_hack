@@ -14,6 +14,11 @@ Upload a video from a fixed phone, draw two lines a known distance apart, and ge
 mean, p85, share over the limit, a map colour, suggested traffic calming, a printable letter (English
 or Hindi) and a before/after comparison.
 
+**On a phone.** The Record page does it all on one screen: record in the browser (or pick a video), place
+details filled from your location (OpenStreetMap; check them, the speed limit is often only a suggestion),
+mark the two lines, then share the drafted letter. The Research page shows the method and test results.
+To put it online, see [DEPLOY.md](DEPLOY.md).
+
 **Location.** Set a site's pin with "Use my current location", a place search, or by tapping the map. If the
 uploaded video carries a GPS tag, it pins an unpinned site, and a video recorded more than 500 m from the pin
 is flagged. No API key is needed: the map and search use OpenStreetMap, and only the words you search for are
@@ -31,7 +36,7 @@ evidence stills: faces and plate areas pixelated before anything is written
 - Videos below 24 fps, above 70 fps, or whose playback length disagrees with their frame times are refused.
 
 ## 4. Setup and run
-Needs macOS on Apple silicon, [uv](https://docs.astral.sh/uv/), Python 3.12 and Node 20.9 or newer.
+The quick start below needs macOS on Apple silicon (Linux servers: DEPLOY.md), [uv](https://docs.astral.sh/uv/), Python 3.12 and Node 20.9 or newer.
 ```bash
 uv venv -p 3.12 .venv
 uv pip install -p .venv/bin/python -r backend/requirements.txt

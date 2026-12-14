@@ -16,9 +16,14 @@ National Highways that pass through habitations.
 Anyone films the road for 10 minutes on a fixed phone, marks two lines a known distance apart,
 and uploads the clip. The software detects and tracks each vehicle and computes its speed.
 It reports count, mean, 85th percentile (p85) and share over the limit by vehicle class,
-suggests a traffic-calming measure with its IRC reference, and prepares a complaint letter in
-Hindi or English with the evidence attached. Faces and number plates are blurred, and plates
+suggests a traffic-calming measure with its IRC reference, and drafts a complaint letter in
+Hindi or English with the findings, which the citizen sends to the authorities. Each measured spot appears on a
+map as a colour-coded speed zone. The location is filled in from the phone's GPS. Faces and number plates are blurred, and plates
 are never read.
+
+**Next phase: on-phone app.** The phone would measure the speeds itself and upload only the results and
+blurred photos (a few MB, not hundreds). That removes the server processing cost and keeps raw video on the
+phone. It needs the measuring code rewritten for mobile and its accuracy tested again; it is not built yet.
 
 ## 5. Novelty
 Estimating speed from video is not new. What this adds is a citizen-to-committee evidence loop
@@ -39,6 +44,7 @@ Gati Gawah adds field speed evidence for that spot and checks whether the fix wo
 ## 8. Feasibility
 - Deployers: DRSCs, district DDHI teams, NGOs, school management committees.
 - Cost: no paid software. A phone, a measuring tape and a laptop.
+- Built today: a working website (record or upload, results, letter, map). It runs on a laptop.
 - Open source under AGPL-3.0.
 
 ## Sources

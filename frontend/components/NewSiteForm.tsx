@@ -2,46 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import { LocationPicker } from "@/components/LocationPicker";
+import { SiteFields } from "@/components/SiteFields";
 import { postJson } from "@/lib/api";
 import type { Pin } from "@/lib/geo";
-
-function toBody(form: FormData, pin: Pin | null) {
-  const text = (name: string) => String(form.get(name) ?? "").trim();
-  return {
-    name: text("name"),
-    district: text("district"),
-    road_type: text("road_type"),
-    place_type: text("place_type"),
-    limit_kmh: Number(text("limit_kmh")),
-    lat: pin?.lat ?? null,
-    lon: pin?.lon ?? null,
-  };
-}
-
-function SiteFields() {
-  return (
-    <div className="fields">
-      <label>Place name<input name="name" required minLength={2} maxLength={120} placeholder="Govt. school gate, Wagholi" /></label>
-      <label>District<input name="district" maxLength={80} placeholder="Pune" /></label>
-      <label>Road type
-        <select name="road_type">
-          <option value="village">Village road</option>
-          <option value="SH">State Highway</option>
-          <option value="NH">National Highway</option>
-        </select>
-      </label>
-      <label>What is nearby
-        <select name="place_type">
-          <option value="school">School</option>
-          <option value="market">Market</option>
-          <option value="habitation">Homes</option>
-          <option value="other">Other</option>
-        </select>
-      </label>
-      <label>Speed limit (km/h)<input name="limit_kmh" type="number" min={10} max={120} required placeholder="30" /></label>
-    </div>
-  );
-}
+import { siteBody } from "@/lib/siteForm";
 
 export function NewSiteForm({ onCreated }: { onCreated: () => void }) {
   const [pin, setPin] = useState<Pin | null>(null);
@@ -51,7 +15,7 @@ export function NewSiteForm({ onCreated }: { onCreated: () => void }) {
     event.preventDefault();
     const form = event.currentTarget;
     try {
-      await postJson("/sites", toBody(new FormData(form), pin));
+      await postJson("/sites", siteBody(new FormData(form), pin));
       form.reset();
       setPin(null);
       setError(null);

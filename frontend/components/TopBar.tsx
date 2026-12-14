@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const LINKS = [["/", "Sites"], ["/record", "Record"], ["/research", "Research"], ["/map", "Map"]] as const;
+
 export function TopBar() {
-  const onMap = usePathname() === "/map";
+  const path = usePathname();
+  const current = LINKS.find(([href]) => href !== "/" && path.startsWith(href))?.[0] ?? "/";
   return (
     <header className="topbar">
       <nav aria-label="Main">
@@ -14,10 +17,11 @@ export function TopBar() {
             <path d="M8 23 11 5M20 23 17 5" stroke="#171a20" strokeWidth="2.5" />
             <path d="M14 6v3m0 4v3m0 4v3" stroke="#171a20" strokeWidth="2" />
           </svg>
-          Gati Gawah
+          <span>Gati Gawah</span>
         </Link>
-        <Link href="/" className="navlink" aria-current={onMap ? undefined : "page"}>Sites</Link>
-        <Link href="/map" className="navlink" aria-current={onMap ? "page" : undefined}>Map</Link>
+        {LINKS.map(([href, name]) => (
+          <Link key={href} href={href} className="navlink" aria-current={current === href ? "page" : undefined}>{name}</Link>
+        ))}
       </nav>
     </header>
   );

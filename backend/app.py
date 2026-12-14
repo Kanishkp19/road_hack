@@ -15,13 +15,13 @@ from fastapi.responses import FileResponse, Response
 from backend import db, privacy, views
 from backend.detector import Detector
 from backend.geo import distance_km
-from backend.jobs import fail_interrupted, process
+from backend.jobs import PROGRESS, fail_interrupted, process
 from backend.models import Calibration, Location, NewSite
 from backend.video import VideoError, frames, probe
 
-MAX_BYTES = 2 * 1024**3
+MAX_BYTES = int(os.environ.get("GATI_MAX_MB", "2048")) * 1024**2
 FAR_FROM_PIN_KM = 0.5
-EXTENSIONS = {".mp4", ".mov", ".m4v"}
+EXTENSIONS = {".mp4", ".mov", ".m4v", ".webm"}
 WEB_ORIGIN = os.environ.get("GATI_ORIGIN", "http://localhost:3000")
 
 
@@ -85,9 +85,9 @@ def upload(site_id: int, video: UploadFile = File(...), label: str = Form("befor
     require("site", site_id)
     suffix = Path(video.filename or "").suffix.lower()
     if suffix not in EXTENSIONS or label not in ("before", "after"):
-        raise HTTPException(400, "upload an .mp4 or .mov file with label 'before' or 'after'")
+        raise HTTPException(400, "upload an .mp4, .mov or .webm file with label 'before' or 'after'")
     if (video.size or 0) > MAX_BYTES:
-        raise HTTPException(413, "file is larger than 2 GB")
+        raise HTTPException(413, f"file is larger than {MAX_BYTES // 1024**2} MB")
     with db.connect() as conn:
         run_id = conn.execute(
             "INSERT INTO run (site_id, label) VALUES (?, ?)", (site_id, label)
@@ -155,7 +155,8 @@ def calibrate(run_id: int, body: Calibration, tasks: BackgroundTasks) -> dict:
 def get_run(run_id: int) -> dict:
     """Status, statistics and passages."""
     run = require("run", run_id)
-    return {**run, "site": require("site", run["site_id"]), "passages": views.passages(run_id)}
+    return {**run, "progress": PROGRESS.get(run_id), "site": require("site", run["site_id"]),
+            "passages": views.passages(run_id)}
 
 
 @app.get("/runs/{run_id}/passages.csv")

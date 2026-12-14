@@ -57,3 +57,9 @@ input[type="file"]::file-selector-button { font: inherit; font-weight: 600; marg
 .error { color: var(--danger); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media (max-width: 600px) { .container { padding: 28px 16px 64px; gap: 36px; } .topbar nav { padding: 0 16px; } }
+textarea { font: inherit; width: 100%; padding: 12px; border: 1px solid var(--line-2); border-radius: var(--radius); resize: vertical; }
+.big { min-height: 56px; font-size: 1.15rem; padding: 12px 24px; }
+.record { background: var(--danger); border-color: var(--danger); }
+progress { width: 100%; height: 10px; accent-color: var(--lane); }
+summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+@media (max-width: 520px) { .brand span { display: none; } .navlink { padding: 8px 10px; font-size: 0.95rem; } }

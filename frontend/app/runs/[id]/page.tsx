@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { ProgressBar } from "@/components/ProgressBar";
 import { RunResults } from "@/components/RunResults";
 import type { RunDetail } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
@@ -13,11 +14,8 @@ function Status({ run }: { run: RunDetail }) {
   if (run.status === "uploaded") return <p><Link href={calibrate} className="button">Draw the lines to start</Link></p>;
   if (run.status === "processing")
     return (
-      <div className="card stack" role="status">
-        <h2>Measuring speeds…</h2>
-        <div className="progress" />
-        <p className="muted">This takes about as long as the video. The page updates by itself.</p>
-      </div>
+      <ProgressBar title="Measuring speeds" done={run.progress}
+        note="A 10-minute video can take 10 minutes or more. The page updates by itself." />
     );
   if (run.status === "failed")
     return <p className="notice" role="alert">Measurement failed: {run.error}. <Link href={calibrate}>Try again</Link></p>;

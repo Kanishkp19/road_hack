@@ -14,7 +14,13 @@
 - GPS: current location, place search and tap-to-pin (no API key); video GPS tag pins a site or warns if >500 m away
 - UI redesign; checked in browser at desktop and 375 px, `npm run build` passes, 23 tests pass
 
+## Done (15 Dec)
+- Record page (camera, auto-fill from location, letter, share), Research page, map speed zones
+- Deployment files (DEPLOY.md); Docker image never built. Frame skipping rejected (worse accuracy)
+- On-phone app: written into docs/idea.md as next phase only
+
 ## RESUME HERE
+- CPU-server accuracy untested (run it plugged in; it heats the laptop)
 - User: test "Use my current location" and allow the permission; upload a real phone video with location on
 - User: submit docs/idea.md on Unstop; film own road; ride test
 - Verify IRC:99-2018 clauses in backend/fixes.json; Hindi review; deck and demo video (by 20 Dec 17:00)

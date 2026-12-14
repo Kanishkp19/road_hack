@@ -60,3 +60,10 @@ def test_validation_report(tmp_path):
     path = tmp_path / "ride.csv"
     path.write_text("pass,true_kmh,tool_kmh\n1,30,32\n2,40,39\n")
     assert report(path)["all"] == {"n": 2, "mae": 1.5, "bias": 0.5, "max_error": 2.0, "within_5": 1.0}
+
+
+def test_should_report_progress(clip, tmp_path):  # noqa: F811
+    done = []
+    analyse(clip, ((0, 80), (320, 80)), ((0, 180), (320, 180)), 10, 30, tmp_path,
+            detector=FakeDetector(), progress=done.append)
+    assert done == sorted(done) and 0 < done[-1] <= 1.0

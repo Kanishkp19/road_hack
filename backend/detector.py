@@ -1,10 +1,14 @@
 """SWAP POINT: the only module that imports Ultralytics (YOLO26, AGPL-3.0)."""
+import os
+import sys
 from pathlib import Path
 from typing import NamedTuple
 
 import numpy as np
 from ultralytics import YOLO
 
+# CoreML on a Mac; plain CPU on a server.
+RUNTIME = os.environ.get("GATI_RUNTIME", "coreml" if sys.platform == "darwin" else "cpu")
 MODELS_DIR = Path(__file__).resolve().parents[1] / "data" / "models"
 CLASS_MAP = {
     "motorcycle": "two_wheeler", "car": "car", "bus": "bus", "truck": "truck",
@@ -28,8 +32,8 @@ class Det(NamedTuple):
 class Detector:
     """Detector plus ByteTrack state. Use a new instance for every video."""
 
-    def __init__(self, model: str = "yolo26s", runtime: str = "coreml") -> None:
-        """Load `model` for `runtime` ('coreml' or 'mps'), exporting it on first use."""
+    def __init__(self, model: str = "yolo26s", runtime: str = RUNTIME) -> None:
+        """Load `model` for `runtime` ('coreml', 'mps' or 'cpu'), exporting it on first use."""
         self.name = f"{model}-{runtime}"
         weights = MODELS_DIR / f"{model}.pt"
         if runtime == "coreml":

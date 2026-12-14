@@ -75,7 +75,7 @@ def warnings_for(passages: list[dict], distance_m: float) -> list[str]:
 
 def analyse(
     video: Path, line_a: Line, line_b: Line, distance_m: float, limit: int, out: Path,
-    detector: Detector | None = None,
+    detector: Detector | None = None, progress: Callable[[float], None] = lambda done: None,
 ) -> dict:
     """Full run: writes passages.csv, stats.json and stills/ under `out`.
 
@@ -85,7 +85,8 @@ def analyse(
     detector = detector or Detector()
     (out / "stills").mkdir(parents=True, exist_ok=True)
     meter = SpeedMeter(line_a, line_b, distance_m)
-    passages = measure(video, meter, detector, out)
+    duration = meta["duration_s"]
+    passages = measure(video, meter, detector, out, lambda t: progress(min(t / duration, 1.0)))
     stats = {
         **run_stats(passages, limit), "rejected": meter.finish(), "video": meta,
         "video_sha256": sha256(video), "model": detector.name, "distance_m": distance_m,

@@ -74,6 +74,7 @@ export interface Passage {
 }
 
 export interface RunDetail extends Run {
+  progress: number | null;
   site: Site;
   passages: Passage[];
 }

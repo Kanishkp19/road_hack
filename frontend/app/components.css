@@ -66,3 +66,9 @@ tbody tr:last-child > * { border-bottom: 0; }
   .container { padding: 0; }
   .sheet { border: 0; box-shadow: none; padding: 0; max-width: none; }
 }
+
+.viewfinder { width: 100%; max-height: 60vh; background: var(--asphalt); border-radius: var(--radius-lg); }
+.stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stepper li { border-top: 4px solid var(--line-2); padding-top: 8px; font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+.stepper li[aria-current="step"] { border-top-color: var(--lane); color: var(--ink); }
+.bullets { list-style: disc; padding-left: 20px; display: grid; gap: 6px; }

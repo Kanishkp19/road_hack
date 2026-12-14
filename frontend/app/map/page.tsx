@@ -21,7 +21,8 @@ export default function MapPage() {
   return (
     <>
       <header className="stack">
-        <h1>Measured sites</h1>
+        <h1>Speed zones</h1>
+        <p className="muted">Each zone marks about 200 m around a measured spot, coloured by its latest video. Tap a pin for the findings.</p>
         <ul className="legend">
           {LEGEND.map(([score, text]) => (
             <li key={score}><span className="dot" style={{ background: COLOURS[score] }} />{text}</li>
