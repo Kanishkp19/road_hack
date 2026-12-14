@@ -1,0 +1,16 @@
+[
+  {"id": "rumble-highway", "road_types": ["SH", "NH"], "place_types": ["school", "market", "habitation", "other"], "severity": ["yellow", "red"],
+   "measure": {"en": "Rumble strips on both approaches, with speed limit and warning signs", "hi": "दोनों ओर रंबल स्ट्रिप, गति सीमा और चेतावनी के संकेत"},
+   "reference": "IRC:99-2018 (clause to be confirmed)", "cost_note": "Cost to be estimated by PWD as per state SoR",
+   "caution": {"en": "No speed breakers or humps on National Highways (MoRTH circular of 1987).", "hi": "राष्ट्रीय राजमार्ग पर स्पीड ब्रेकर या हम्प न लगाएँ (MoRTH परिपत्र, 1987)।"}},
+  {"id": "school-zone", "road_types": ["village", "SH", "NH"], "place_types": ["school"], "severity": ["yellow", "red"],
+   "measure": {"en": "School zone signs, road markings and a marked pedestrian crossing", "hi": "विद्यालय क्षेत्र के संकेत, सड़क मार्किंग और चिह्नित पैदल पार पथ"},
+   "reference": "IRC:99-2018 (clause to be confirmed)", "cost_note": "Cost to be estimated by PWD as per state SoR", "caution": null},
+  {"id": "village-hump", "road_types": ["village"], "place_types": ["school", "market", "habitation", "other"], "severity": ["red"],
+   "measure": {"en": "Speed table or hump with warning signs and markings", "hi": "चेतावनी संकेत और मार्किंग के साथ स्पीड टेबल या हम्प"},
+   "reference": "IRC:99-2018 (clause to be confirmed)", "cost_note": "Cost to be estimated by PWD as per state SoR",
+   "caution": {"en": "Build to IRC dimensions and keep it visible at night.", "hi": "IRC के माप के अनुसार बनाएँ और रात में दिखाई देने योग्य रखें।"}},
+  {"id": "village-signs", "road_types": ["village"], "place_types": ["school", "market", "habitation", "other"], "severity": ["yellow"],
+   "measure": {"en": "Speed limit signs, village gateway markings and rumble strips", "hi": "गति सीमा संकेत, गाँव के प्रवेश पर मार्किंग और रंबल स्ट्रिप"},
+   "reference": "IRC:99-2018 (clause to be confirmed)", "cost_note": "Cost to be estimated by PWD as per state SoR", "caution": null}
+]
