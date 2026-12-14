@@ -85,7 +85,7 @@ The protocol is in `PLAN.md` section 10; `python -m backend.validate ride.csv` p
 ### Known limitations
 - Night, rain, occlusion, curves and crowds are untested.
 - Auto-rickshaws are counted inside car or two-wheeler (no COCO class).
-- Plate blur is a heuristic (lower 35% of each vehicle box), and faces rely on a detector: check
+- Plate blur is a heuristic (lower 35% of each vehicle box, lower 75% for two-wheelers), and faces rely on a detector: check
   stills before sharing them.
 - A time-lapse or re-rendered slow-motion file with normal-looking timestamps cannot be detected.
 - IRC clause numbers in the suggestions are still to be confirmed; no costs are estimated.

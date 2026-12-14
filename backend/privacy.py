@@ -17,6 +17,8 @@ FACE_URL = (
 FACE_CONF = 0.6
 HEAD_PART = 0.25  # top of every person box, in case the face model misses
 PLATE_PART = 0.35  # bottom of every vehicle box, where plates sit
+# Two-wheeler plates sit anywhere from headlight height down (checked on real footage).
+TWO_WHEELER_PART = 0.75
 VEHICLES = {"two_wheeler", "car", "auto", "bus", "truck"}
 BLOCKS = 6
 
@@ -57,7 +59,8 @@ def blur(image: np.ndarray, dets: list[Det]) -> np.ndarray:
         if d.cls == "person":
             boxes.append((d.x1, d.y1, d.x2, d.y1 + HEAD_PART * (d.y2 - d.y1)))
         elif d.cls in VEHICLES:
-            boxes.append((d.x1, d.y2 - PLATE_PART * (d.y2 - d.y1), d.x2, d.y2))
+            part = TWO_WHEELER_PART if d.cls == "two_wheeler" else PLATE_PART
+            boxes.append((d.x1, d.y2 - part * (d.y2 - d.y1), d.x2, d.y2))
     for box in boxes:
         _pixelate(output, box)
     return output
