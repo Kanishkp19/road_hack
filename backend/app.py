@@ -1,7 +1,10 @@
 """HTTP API. Local single-user tool: no authentication (see README limitations)."""
 import csv
 import io
+import os
 import shutil
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import cv2
@@ -11,16 +14,25 @@ from fastapi.responses import FileResponse, Response
 
 from backend import db, privacy, views
 from backend.detector import Detector
-from backend.jobs import process
+from backend.jobs import fail_interrupted, process
 from backend.models import Calibration, NewSite
 from backend.video import VideoError, frames, probe
 
 MAX_BYTES = 2 * 1024**3
 EXTENSIONS = {".mp4", ".mov", ".m4v"}
+WEB_ORIGIN = os.environ.get("GATI_ORIGIN", "http://localhost:3000")
 
-app = FastAPI(title="Gati Gawah")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    """Clean up runs left over from a previous server process."""
+    fail_interrupted()
+    yield
+
+
+app = FastAPI(title="Gati Gawah", lifespan=lifespan)
 app.add_middleware(
-    CORSMiddleware, allow_origins=["http://localhost:3000"],
+    CORSMiddleware, allow_origins=[WEB_ORIGIN],
     allow_methods=["GET", "POST"], allow_headers=["content-type"],
 )
 

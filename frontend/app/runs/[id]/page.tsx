@@ -48,7 +48,7 @@ export default function RunPage() {
       <h1>Run {data.id}: <Link href={`/sites/${data.site_id}`}>{data.site.name}</Link></h1>
       {data.status === "uploaded" && <p><Link href={`/runs/${data.id}/calibrate`}>Draw the lines</Link> to start.</p>}
       {data.status === "processing" && <p role="status">Measuring… this page updates by itself.</p>}
-      {data.status === "failed" && <p className="error" role="alert">Failed: {data.error}</p>}
+      {data.status === "failed" && <p className="error" role="alert">Failed: {data.error}. <Link href={`/runs/${data.id}/calibrate`}>Try again</Link></p>}
       {data.status === "done" && data.stats && <Results run={data} />}
     </>
   );

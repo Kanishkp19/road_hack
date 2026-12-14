@@ -43,6 +43,14 @@ def test_bad_input_is_refused(client):
     assert client.get("/runs/99").status_code == 404
 
 
+def test_restart_fails_leftover_runs(client):
+    site = client.post("/sites", json=SITE).json()
+    with db.connect() as conn:
+        conn.execute("INSERT INTO run (site_id, label, status) VALUES (?, 'before', 'processing')", (site["id"],))
+    with client:  # runs the startup hook
+        assert client.get("/runs/1").json()["status"] == "failed"
+
+
 def test_highways_never_get_a_hump():
     for place in ("school", "market", "habitation", "other"):
         ids = [r["id"] for r in suggest("NH", place, "red")]

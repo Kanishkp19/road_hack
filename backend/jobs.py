@@ -12,6 +12,15 @@ LOCK = threading.Lock()
 KEEP_RAW = os.environ.get("KEEP_RAW") == "1"
 
 
+def fail_interrupted() -> None:
+    """At startup no job can be running, so mark leftover 'processing' runs as failed."""
+    with db.connect() as conn:
+        conn.execute(
+            "UPDATE run SET status = 'failed', error = 'interrupted by a restart; draw the lines again'"
+            " WHERE status = 'processing'"
+        )
+
+
 def process(run_id: int) -> None:
     """Measure speeds for a run and store the results; failures are recorded on the run."""
     with LOCK:
