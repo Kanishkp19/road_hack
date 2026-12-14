@@ -3,8 +3,8 @@ import type { Lang, SiteDetail, Stats } from "./types";
 
 /** Measured accuracy of the method. Replace with the local ride-test result once it is done. */
 export const VALIDATION: Record<Lang, string> | null = {
-  en: "on the public VS13 test set (21 passes of one car, daylight) the mean error was 1.0 km/h and the worst 3.0 km/h, with the line distance calibrated from 2 other passes; this site has not been separately validated",
-  hi: "सार्वजनिक VS13 परीक्षण सेट (एक कार के 21 फेरे, दिन का समय) पर औसत त्रुटि 1.0 किमी/घंटा और अधिकतम 3.0 किमी/घंटा रही, जिसमें रेखाओं की दूरी 2 अन्य फेरों से निकाली गई थी; इस स्थान की अलग से जाँच नहीं हुई है",
+  en: "on public test videos of city traffic (306 vehicles, 16–62 km/h, daytime) the mean error was 2.7 km/h, 9 in 10 were within 5 km/h and the worst was off by 11 km/h; a one-car test with longer line distance gave 1.0 km/h. This site has not been separately validated",
+  hi: "शहरी यातायात के सार्वजनिक परीक्षण वीडियो (306 वाहन, 16–62 किमी/घंटा, दिन का समय) पर औसत त्रुटि 2.7 किमी/घंटा रही, 10 में से 9 वाहन 5 किमी/घंटा के भीतर थे और सबसे बड़ी त्रुटि 11 किमी/घंटा थी; रेखाओं की अधिक दूरी वाले एक-कार परीक्षण में त्रुटि 1.0 किमी/घंटा रही। इस स्थान की अलग से जाँच नहीं हुई है",
 };
 
 export interface LetterText {

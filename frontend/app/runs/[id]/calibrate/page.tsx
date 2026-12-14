@@ -55,7 +55,8 @@ export default function Calibrate() {
     <>
       <h1>Draw the two lines</h1>
       <p>Click both ends of line A across the road, then both ends of line B. Measure the road distance between them.</p>
-      <p className="muted">Draw both lines where vehicles look large, near the camera. Far lines give poorer speeds.</p>
+      <p className="muted">Draw both lines square across the road, 20–30 m apart, where vehicles look large. Choose a stretch where traffic
+        moves steadily, away from signals, speed breakers and junctions.</p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt="" hidden onLoad={(e) => setSize([e.currentTarget.naturalWidth, e.currentTarget.naturalHeight])}
         onError={() => setError("Could not load the first frame.")} />

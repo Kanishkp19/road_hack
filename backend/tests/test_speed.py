@@ -47,8 +47,9 @@ def test_implausible_speed_is_rejected():
 
 
 def test_far_lines_are_flagged():
-    assert warnings_for([{"box_share": 0.05}]) == ["lines_far"]
-    assert warnings_for([{"box_share": 0.2}]) == [] and warnings_for([]) == []
+    assert warnings_for([{"box_share": 0.05}], 25) == ["lines_far"]
+    assert warnings_for([{"box_share": 0.2}], 25) == [] and warnings_for([], 25) == []
+    assert warnings_for([], 8) == ["lines_close"]
     assert drive(50)[0][0]["box_px"] == 40
 
 

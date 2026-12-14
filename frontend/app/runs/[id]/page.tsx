@@ -23,6 +23,11 @@ function Results({ run }: { run: RunDetail }) {
           closer, or draw the lines nearer the camera.
         </p>
       )}
+      {stats.warnings?.includes("lines_close") && (
+        <p className="error" role="alert">
+          The two lines are less than 10 m apart, so small timing errors make large speed errors. 20–30 m is better.
+        </p>
+      )}
       <StatsTable stats={stats} />
       <Histogram bins={stats.histogram} limit={stats.limit_kmh} />
       <p className="muted">

@@ -19,6 +19,8 @@ FIELDS = ["track_id", "cls", "direction", "t_a", "t_b", "speed_kmh", "conf", "bo
 # Vehicles smaller than this share of the frame height at a line are too far to time well
 # (on the VS13 test, mean error rose from about 1 to 1.4-2.7 km/h below it).
 MIN_BOX_SHARE = 0.09
+# Lines closer than this amplify timing error (test error was 2.5-2.8 km/h at 3-6 m, 1.0 at 15 m).
+MIN_DISTANCE_M = 10.0
 STILL_PADDING = 0.6  # extra context around the vehicle, as a share of its box
 RED = (0, 0, 255)
 
@@ -64,10 +66,11 @@ def measure(
     return passages
 
 
-def warnings_for(passages: list[dict]) -> list[str]:
+def warnings_for(passages: list[dict], distance_m: float) -> list[str]:
     """Reasons to distrust this run's speeds."""
     shares = [p["box_share"] for p in passages]
-    return ["lines_far"] if shares and np.median(shares) < MIN_BOX_SHARE else []
+    found = ["lines_far"] if shares and np.median(shares) < MIN_BOX_SHARE else []
+    return found + (["lines_close"] if distance_m < MIN_DISTANCE_M else [])
 
 
 def analyse(
@@ -86,7 +89,7 @@ def analyse(
     stats = {
         **run_stats(passages, limit), "rejected": meter.finish(), "video": meta,
         "video_sha256": sha256(video), "model": detector.name, "distance_m": distance_m,
-        "warnings": warnings_for(passages),
+        "warnings": warnings_for(passages, distance_m),
     }
     with (out / "passages.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, FIELDS)

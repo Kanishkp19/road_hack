@@ -11,7 +11,7 @@
 - UTFPR multi-vehicle test: 306/309 measured, MAE 2.65 km/h, motorbikes 9/10 (README section 6)
 
 ## Next (RESUME HERE)
-- Ask user: should the letter quote the UTFPR figure instead of the VS13 one?
+- Next after speed: map/GPS (read video location, compare with pin), image/privacy items
 - User: submit docs/idea.md on Unstop
 - User: film own road (README "Filming"), then run it through the app
 - User: ride test -> docs/validation/ride.csv -> validate.py -> set VALIDATION in frontend/lib/letter.ts

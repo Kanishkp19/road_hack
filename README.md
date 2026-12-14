@@ -55,6 +55,7 @@ Raw video is deleted after processing; set `KEEP_RAW=1` to keep it.
 - Fixed phone (tripod or wedged), raised if possible, 10-30 m back from the road, midway between the lines.
 - Normal video mode, 1080p, 30 or 60 fps. No slow motion, no time-lapse, no zooming while recording.
 - Mark two spots 20-30 m apart along the road (poles, chalk on the verge) and measure with a tape.
+- Pick a stretch where traffic moves steadily: away from signals, speed breakers and junctions.
 - Stay off the carriageway, and do not film people close up.
 
 ## 5. Data, components, cost and credits
@@ -110,6 +111,9 @@ lane geometry ([vehicle-dsm](https://github.com/dluvizon/vehicle-dsm), MIT), 3.8
 | Motorbikes | 9 of 10 | 1.48 km/h | +0.79 km/h | 3.9 km/h | 100% |
 
 - Lines were fixed before looking at any result. Speeds in this set are 16-62 km/h, daytime.
+- The site is at a traffic light. Vehicles under 30 km/h read about 4 km/h low (mean error 4.2); at
+  30 km/h and above the mean error was 2.4. Their speed changes between the lines and the sensor.
+- Smoothing the tracked point over 3 to 15 frames changed nothing, so it was not added.
 - One lane reads about 2.7 km/h low and another about 2.3 km/h high, whatever the line position, which
   points to the per-lane distance. Measure the distance where the vehicles actually drive.
 - To rerun, put `Set01_video01`/`Set02_video01` (`.h264`, `.xml`) and the repo's `lanes.xml` and
