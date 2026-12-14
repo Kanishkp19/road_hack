@@ -1,20 +1,22 @@
 # Progress
 
-## Done
+## Done (14 Dec)
 - Repo, AGPL-3.0, idea doc draft (docs/idea.md)
 - Benchmark: YOLO26s CoreML, 48.9 fps over 10 min (README section 6)
-- speed.py, stats.py, detector.py, pipeline CLI, privacy blur, validate.py
-- SQLite + FastAPI, fixes.json
-- Next.js pages: sites, upload, calibrate, results, compare, letter EN/HI, map
+- Pipeline, privacy blur, validate.py, SQLite + FastAPI, Next.js app (EN/HI letter, map, compare)
+- 17 tests pass; end-to-end run in the browser; fresh-clone install, tests and build checked
 
 ## Next (RESUME HERE)
-- End-to-end run in the browser on the real clip
-- User: film own road, ride test, then set VALIDATION in frontend/lib/letter.ts
+- User: submit docs/idea.md on Unstop
+- User: film own road (README "Filming"), then run it through the app
+- User: ride test -> docs/validation/ride.csv -> validate.py -> set VALIDATION in frontend/lib/letter.ts
+- Verify IRC:99-2018 clauses in backend/fixes.json; Hindi review; deck and demo video
 
 ## Gotchas
 - Pexels clip is shot from a moving vehicle: benchmark/blur only, speeds from it are meaningless
 - cv2 and av both bundle FFmpeg; macOS prints a duplicate-class warning
+- Two-wheeler plates sit high: blur lower 75% of the box
 
-## Open
-- IRC:99-2018 clause numbers unverified; Hindi letter needs a native-speaker review
-- Manual count recall check not done
+## Not done
+- Manual count recall check, night/rain/occlusion tests, annotated demo clip
+- Real slow-mo and time-lapse files never tested
