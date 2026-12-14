@@ -74,3 +74,13 @@ tbody tr:last-child > * { border-bottom: 0; }
 .bullets { list-style: disc; padding-left: 20px; display: grid; gap: 6px; }
 .trace { cursor: crosshair; }
 .mapnote { position: absolute; z-index: 1000; top: 12px; left: 56px; right: 12px; pointer-events: none; }
+.report { max-width: none; padding: 32px; }
+.report .scroll th, .report .scroll td { padding: 8px; }
+.finding { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; gap: 8px; break-inside: avoid; }
+@media (max-width: 600px) { .report { padding: 16px; } }
+@media print {
+  .report { padding: 0; }
+  .report .scroll { overflow: visible; }
+  .report .scroll th, .report .scroll td { padding: 4px; white-space: normal; font-size: 9pt; letter-spacing: 0; }
+  .badge, .tiles { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

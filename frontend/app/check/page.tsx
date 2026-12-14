@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
+import { CheckReport } from "@/components/CheckReport";
 import { LocationPicker } from "@/components/LocationPicker";
 import { PlanFields } from "@/components/PlanFields";
 import type { Pin } from "@/lib/geo";
@@ -55,6 +56,7 @@ export default function CheckPage() {
         </div>
         {road.note && <p className="error" role="alert">{road.note}</p>}
       </section>
+      {road.result && <CheckReport plan={road.plan} result={road.result} />}
     </>
   );
 }
