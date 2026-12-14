@@ -89,3 +89,54 @@ export interface Comparison {
   after: Run;
   change: { mean: Change; p85: Change; share_over_limit: Change };
 }
+
+export type LatLon = [number, number];
+export type FeatureKind = "uturn" | "merge" | "crossing" | "school";
+
+export interface Feature {
+  kind: FeatureKind;
+  at: LatLon;
+}
+
+export interface RoadPlan {
+  name: string;
+  road_type: Site["road_type"];
+  design_speed_kmh: number;
+  terrain: "plain_rolling" | "hilly";
+  lanes: "single" | "two";
+  road: LatLon[];
+  features: Feature[];
+}
+
+export interface Bend {
+  id: number;
+  start_m: number;
+  end_m: number;
+  deflection_deg: number;
+  radius_m: number;
+  traced_points: number;
+  status: "fail" | "warn" | "ok" | "unsure";
+  safe_speed_kmh: number;
+  setback_m: number;
+  setback_exact: boolean;
+  path: LatLon[];
+}
+
+export interface Finding {
+  rule: "curve_radius" | "conflict_near_bend" | "school_no_crossing" | "feature_off_road";
+  severity: "high" | "medium" | "info";
+  bend: number | null;
+  where: { chainage_m: number; lat: number; lon: number };
+  why: string;
+  change: string;
+  basis: string;
+}
+
+export interface CheckResult {
+  length_m: number;
+  design: { speed_kmh: number; ssd_m: number; r_min_m: number; e: number; f: number; n_m: number };
+  bends: Bend[];
+  findings: Finding[];
+  warnings: string[];
+  disclaimer: string;
+}

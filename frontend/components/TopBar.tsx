@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const LINKS = [["/", "Sites"], ["/record", "Record"], ["/research", "Research"], ["/map", "Map"]] as const;
+const LINKS = [["/", "Sites"], ["/record", "Record"], ["/research", "Research"], ["/map", "Map"], ["/check", "Check a plan"]] as const;
 
 export function TopBar() {
   const path = usePathname();
