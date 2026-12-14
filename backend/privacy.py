@@ -1,11 +1,11 @@
 """Blur faces and number-plate areas in anything written for people to see."""
 import argparse
-import urllib.request
 from functools import cache
 from pathlib import Path
 
 import cv2
 import numpy as np
+import requests
 
 from backend.detector import MODELS_DIR, Det
 
@@ -25,11 +25,20 @@ BLOCKS = 6
 Box = tuple[float, float, float, float]
 
 
+def _download(url: str, path: Path) -> None:
+    # requests ships its own CA bundle; urllib fails on python.org Python without certificates.
+    response = requests.get(url, timeout=60)
+    response.raise_for_status()
+    partial = path.with_suffix(".part")
+    partial.write_bytes(response.content)
+    partial.replace(path)
+
+
 @cache
 def _face_model() -> "cv2.FaceDetectorYN":
     if not FACE_MODEL.exists():
         MODELS_DIR.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(FACE_URL, FACE_MODEL)
+        _download(FACE_URL, FACE_MODEL)
     return cv2.FaceDetectorYN.create(str(FACE_MODEL), "", (320, 320), FACE_CONF)
 
 
