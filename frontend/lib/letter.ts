@@ -1,8 +1,11 @@
 import { percent } from "./format";
 import type { Lang, SiteDetail, Stats } from "./types";
 
-/** Set this to the measured result of the ride test (e.g. "2.4 km/h mean absolute error over 24 passes"). */
-export const VALIDATION: Record<Lang, string> | null = null;
+/** Measured accuracy of the method. Replace with the local ride-test result once it is done. */
+export const VALIDATION: Record<Lang, string> | null = {
+  en: "on the public VS13 test set (21 passes of one car, daylight) the mean error was 1.0 km/h and the worst 3.0 km/h, with the line distance calibrated from 2 other passes; this site has not been separately validated",
+  hi: "सार्वजनिक VS13 परीक्षण सेट (एक कार के 21 फेरे, दिन का समय) पर औसत त्रुटि 1.0 किमी/घंटा और अधिकतम 3.0 किमी/घंटा रही, जिसमें रेखाओं की दूरी 2 अन्य फेरों से निकाली गई थी; इस स्थान की अलग से जाँच नहीं हुई है",
+};
 
 export interface LetterText {
   to: string;

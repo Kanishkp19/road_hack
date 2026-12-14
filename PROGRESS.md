@@ -6,6 +6,9 @@
 - Pipeline, privacy blur, validate.py, SQLite + FastAPI, Next.js app (EN/HI letter, map, compare)
 - 17 tests pass; end-to-end run in the browser; fresh-clone install, tests and build checked
 
+- VS13 accuracy test: MAE 0.96 km/h over 21 passes (README section 6); far-line warning added
+- Demo video at data/demo/speed_demo.mp4 (local only)
+
 ## Next (RESUME HERE)
 - User: submit docs/idea.md on Unstop
 - User: film own road (README "Filming"), then run it through the app

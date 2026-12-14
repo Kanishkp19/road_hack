@@ -17,6 +17,12 @@ function Results({ run }: { run: RunDetail }) {
   const rejected = Object.entries(stats.rejected);
   return (
     <>
+      {stats.warnings?.includes("lines_far") && (
+        <p className="error" role="alert">
+          The lines are far from the camera, so vehicles look small there and speeds are less accurate. Film again from
+          closer, or draw the lines nearer the camera.
+        </p>
+      )}
       <StatsTable stats={stats} />
       <Histogram bins={stats.histogram} limit={stats.limit_kmh} />
       <p className="muted">

@@ -15,7 +15,10 @@ from backend.speed import Line, SpeedMeter
 from backend.stats import run_stats
 from backend.video import frames, probe
 
-FIELDS = ["track_id", "cls", "direction", "t_a", "t_b", "speed_kmh", "conf", "still"]
+FIELDS = ["track_id", "cls", "direction", "t_a", "t_b", "speed_kmh", "conf", "box_share", "still"]
+# Vehicles smaller than this share of the frame height at a line are too far to time well
+# (on the VS13 test, mean error rose from about 1 to 1.4-2.7 km/h below it).
+MIN_BOX_SHARE = 0.09
 STILL_PADDING = 0.6  # extra context around the vehicle, as a share of its box
 RED = (0, 0, 255)
 
@@ -52,12 +55,19 @@ def measure(
             everything = detector.detect(image)
         for passage in new:
             det = next(d for d in dets if d.track_id == passage["track_id"])
+            passage["box_share"] = round(passage.pop("box_px") / image.shape[0], 3)
             passage["still"] = f"stills/{len(passages)}.jpg"
             text = f"{passage['speed_kmh']} km/h"
             save_still(image, det, everything + dets, text, out / passage["still"])
             passages.append(passage)
         progress(t - start)
     return passages
+
+
+def warnings_for(passages: list[dict]) -> list[str]:
+    """Reasons to distrust this run's speeds."""
+    shares = [p["box_share"] for p in passages]
+    return ["lines_far"] if shares and np.median(shares) < MIN_BOX_SHARE else []
 
 
 def analyse(
@@ -76,6 +86,7 @@ def analyse(
     stats = {
         **run_stats(passages, limit), "rejected": meter.finish(), "video": meta,
         "video_sha256": sha256(video), "model": detector.name, "distance_m": distance_m,
+        "warnings": warnings_for(passages),
     }
     with (out / "passages.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, FIELDS)

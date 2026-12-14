@@ -62,6 +62,9 @@ All free. YOLO26 (Ultralytics, AGPL-3.0, trained on COCO), ByteTrack, OpenCV, Yu
 (OpenCV Zoo, MIT), PyAV/FFmpeg, FastAPI, Next.js, Leaflet, map data (c) OpenStreetMap contributors.
 Traffic-calming references: IRC:99-2018 and MoRTH circulars.
 
+Accuracy test data (not in this repo): VS13, S. Djukanovic, N. Bulatovic and I. Cavor, "A dataset for
+audio-video based vehicle speed estimation", TELFOR 2022.
+
 Benchmark footage (not in this repo): "Highway motorbike and car traffic in rural setting" by
 aksinfo7 universe, [Pexels licence](https://www.pexels.com/license/).
 
@@ -79,8 +82,24 @@ minute was slower because other work was running on the machine). The 10-minute 
 Memory used by the Neural Engine is not included.
 
 ### Accuracy
-**Not measured yet.** No ride test or manual count has been run, so speeds are estimates.
-The protocol is in `PLAN.md` section 10; `python -m backend.validate ride.csv` produces the table.
+Tested on [VS13](https://slobodan.ucg.ac.me/science/vs13/), Citroen C4 Picasso folder: one car passing a
+fixed roadside camera at cruise-control speeds from 35 to 101 km/h.
+
+| Passes | Mean absolute error | Bias | Worst error | Within 5 km/h |
+|---|---|---|---|---|
+| 21 | 0.96 km/h | -0.3 km/h | 2.97 km/h | 100% |
+
+What this does and does not show:
+- The dataset gives no road distance, so it was calibrated (14.8 m) from 2 other passes. This tests
+  detection, tracking and timing, **not** tape-measure error.
+- One car, one camera position, daylight, empty road. No local ride test or manual count yet.
+- Lines far from the camera are worse: mean error up to 2.7 km/h. The app warns about this.
+
+Rerun it (the folder is 854 MB; the dataset states no licence, so it is not redistributed here):
+```bash
+.venv/bin/python -m backend.evaluate_vs13 data/vs13/CitroenC4Picasso
+```
+For your own ride test: `python -m backend.validate ride.csv` (protocol in `PLAN.md` section 10).
 
 ### Known limitations
 - Night, rain, occlusion, curves and crowds are untested.

@@ -31,6 +31,7 @@ class _Track:
         self.point: Point | None = None
         self.t = 0.0
         self.crossed: dict[str, float] = {}
+        self.box_px: list[float] = []  # vehicle height at each line crossing
         self.votes: Counter = Counter()
         self.conf_sum = 0.0
         self.closed = False
@@ -55,19 +56,22 @@ class SpeedMeter:
             track.conf_sum += det.conf
             point = ((det.x1 + det.x2) / 2, det.y2)  # ground contact point
             if not track.closed and track.point is not None:
-                passage = self._advance(det.track_id, track, point, t)
+                passage = self._advance(det.track_id, track, point, t, det.y2 - det.y1)
                 if passage:
                     done.append(passage)
             track.point, track.t = point, t
         return done
 
-    def _advance(self, track_id: int, track: _Track, point: Point, t: float) -> dict | None:
+    def _advance(
+        self, track_id: int, track: _Track, point: Point, t: float, height: float
+    ) -> dict | None:
         if track.crossed and t - track.t > MAX_GAP_S:
             return self._reject(track, "lost_between_lines")
         for name, line in self.lines.items():
             when = crossing(line, track.point, track.t, point, t)
-            if when is not None:
-                track.crossed.setdefault(name, when)
+            if when is not None and name not in track.crossed:
+                track.crossed[name] = when
+                track.box_px.append(height)
         if len(track.crossed) < 2:
             return None
         return self._finish_passage(track_id, track)
@@ -88,6 +92,7 @@ class SpeedMeter:
             "track_id": track_id, "cls": cls, "direction": "A_to_B" if t_a < t_b else "B_to_A",
             "t_a": round(t_a, 4), "t_b": round(t_b, 4), "speed_kmh": round(speed, 1),
             "conf": round(track.conf_sum / sum(track.votes.values()), 3),
+            "box_px": min(track.box_px),
         }
 
     def _reject(self, track: _Track, reason: str) -> None:

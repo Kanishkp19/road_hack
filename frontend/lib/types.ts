@@ -24,6 +24,7 @@ export interface Stats {
   video_sha256: string;
   model: string;
   distance_m: number;
+  warnings?: string[];
 }
 
 export interface Run {
