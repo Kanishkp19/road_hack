@@ -14,11 +14,13 @@ from fastapi.responses import FileResponse, Response
 
 from backend import db, privacy, views
 from backend.detector import Detector
+from backend.geo import distance_km
 from backend.jobs import fail_interrupted, process
-from backend.models import Calibration, NewSite
+from backend.models import Calibration, Location, NewSite
 from backend.video import VideoError, frames, probe
 
 MAX_BYTES = 2 * 1024**3
+FAR_FROM_PIN_KM = 0.5
 EXTENSIONS = {".mp4", ".mov", ".m4v"}
 WEB_ORIGIN = os.environ.get("GATI_ORIGIN", "http://localhost:3000")
 
@@ -69,6 +71,14 @@ def get_site(site_id: int) -> dict:
     return views.site_detail(require("site", site_id))
 
 
+@app.post("/sites/{site_id}/location")
+def set_site_location(site_id: int, pin: Location) -> dict:
+    """Set or correct the map pin."""
+    require("site", site_id)
+    db.set_location(site_id, pin.lat, pin.lon)
+    return require("site", site_id)
+
+
 @app.post("/sites/{site_id}/runs", status_code=201)
 def upload(site_id: int, video: UploadFile = File(...), label: str = Form("before")) -> dict:
     """Store a video and check that its timestamps are usable."""
@@ -98,8 +108,22 @@ def _save_video(run_id: int, video: UploadFile, suffix: str) -> dict:
         with db.connect() as conn:
             conn.execute("DELETE FROM run WHERE id = ?", (run_id,))
         raise HTTPException(400, str(err)) from err
+    _apply_video_location(run_id, meta)
     db.update_run(run_id, video_meta=meta, recorded_at=meta["recorded_at"])
     return require("run", run_id)
+
+
+def _apply_video_location(run_id: int, meta: dict) -> None:
+    """Pin an unpinned site from the video's GPS, or note how far the video is from the pin."""
+    if not meta.get("location"):
+        return
+    site = require("site", require("run", run_id)["site_id"])
+    if site["lat"] is None or site["lon"] is None:
+        db.set_location(site["id"], *meta["location"])
+        return
+    km = distance_km((site["lat"], site["lon"]), meta["location"])
+    if km > FAR_FROM_PIN_KM:
+        meta["km_from_pin"] = round(km, 1)
 
 
 @app.get("/runs/{run_id}/frame.jpg")

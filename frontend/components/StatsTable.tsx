@@ -16,7 +16,7 @@ function Row({ name, s }: { name: string; s: Summary }) {
 
 export function StatsTable({ stats }: { stats: Stats }) {
   return (
-    <div className="scroll">
+    <div className="scroll caps">
       <table>
         <thead>
           <tr><th>Vehicles</th><th>n</th><th>Mean km/h</th><th>p85 km/h (90% interval)</th><th>Max</th><th>Over limit</th></tr>

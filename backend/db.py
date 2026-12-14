@@ -55,3 +55,9 @@ def update_run(run_id: int, **columns: object) -> None:
     values = [json.dumps(v) if isinstance(v, (dict, list, tuple)) else v for v in columns.values()]
     with connect() as conn:
         conn.execute(f"UPDATE run SET {names} WHERE id = ?", (*values, run_id))
+
+
+def set_location(site_id: int, lat: float, lon: float) -> None:
+    """Move a site's map pin."""
+    with connect() as conn:
+        conn.execute("UPDATE site SET lat = ?, lon = ? WHERE id = ?", (lat, lon, site_id))

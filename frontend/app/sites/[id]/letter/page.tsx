@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/PrintButton";
 import { api, ApiError } from "@/lib/api";
@@ -22,11 +23,22 @@ export default async function Letter({ params, searchParams }: Props) {
   const site = await loadSite((await params).id);
   const lang: Lang = (await searchParams).lang === "hi" ? "hi" : "en";
   const run = site.latest;
-  if (!run?.stats || run.stats.overall.n === 0) return <p>No measured vehicles yet, so there is no letter to write.</p>;
+  const back = <Link href={`/sites/${site.id}`}>← {site.name}</Link>;
+  if (!run?.stats || run.stats.overall.n === 0)
+    return <div className="stack"><p className="empty">No measured vehicles yet, so there is no letter to write.</p><p>{back}</p></div>;
   const text = letterText(lang, site, run.stats, run.created_at.slice(0, 10));
   return (
-    <article className="letter" lang={lang}>
-      <PrintButton />
+    <>
+    <div className="row between no-print">
+      {back}
+      <span className="row">
+        <Link href={`/sites/${site.id}/letter?lang=${lang === "en" ? "hi" : "en"}`} className="button secondary">
+          {lang === "en" ? "हिन्दी" : "English"}
+        </Link>
+        <PrintButton />
+      </span>
+    </div>
+    <article className="card sheet" lang={lang}>
       <p>{text.to}</p>
       <p><strong>{text.subject}</strong></p>
       <p>{text.greeting}</p>
@@ -37,9 +49,10 @@ export default async function Letter({ params, searchParams }: Props) {
           <ul>{site.fixes.map((f) => <li key={f.id}>{f.measure[lang]} ({f.reference})</li>)}</ul>
         </>
       )}
-      <p style={{ fontSize: "0.85em", wordBreak: "break-word" }}>{text.method}</p>
+      <p className="small">{text.method}</p>
       <p>{text.closing}</p>
       <p style={{ whiteSpace: "pre-line" }}>{text.signature}</p>
     </article>
+    </>
   );
 }

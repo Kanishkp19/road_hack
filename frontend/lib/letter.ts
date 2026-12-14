@@ -25,7 +25,7 @@ function english(site: SiteDetail, s: Stats, date: string): LetterText {
     subject: `Subject: Measured vehicle speeds at ${site.name}`,
     greeting: "Sir / Madam,",
     body: [
-      `I recorded traffic at ${site.name} (uploaded ${date}) and measured the speed of ${o.n} vehicles. The speed limit used is ${s.limit_kmh} km/h.`,
+      `I recorded traffic at ${site.name} (uploaded ${date}) and measured the speed of ${o.n} ${o.n === 1 ? "vehicle" : "vehicles"}. The speed limit used is ${s.limit_kmh} km/h.`,
       `Mean speed was ${o.mean} km/h. 85 out of 100 vehicles travelled at or below ${o.p85} km/h (90% interval ${o.p85_ci90?.join(" to ")}). ${percent(o.share_over_limit)} of vehicles were over the limit.`,
       ...(o.low_sample ? ["Fewer than 50 vehicles were measured, so these figures are only indicative."] : []),
       "I request the Committee to inspect this spot and take suitable action.",

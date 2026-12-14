@@ -14,6 +14,11 @@ Upload a video from a fixed phone, draw two lines a known distance apart, and ge
 mean, p85, share over the limit, a map colour, suggested traffic calming, a printable letter (English
 or Hindi) and a before/after comparison.
 
+**Location.** Set a site's pin with "Use my current location", a place search, or by tapping the map. If the
+uploaded video carries a GPS tag, it pins an unpinned site, and a video recorded more than 500 m from the pin
+is flagged. No API key is needed: the map and search use OpenStreetMap, and only the words you search for are
+sent to it. Location works on `localhost` or HTTPS; browsers block it on a plain HTTP network address.
+
 ## 3. How it works
 ```
 video -> PyAV (real frame times) -> YOLO26s + ByteTrack -> line crossings -> km/h

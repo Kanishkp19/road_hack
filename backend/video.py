@@ -1,4 +1,5 @@
 """Video reading with real per-frame timestamps (phones record variable frame rate)."""
+import re
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -8,6 +9,9 @@ import numpy as np
 MIN_FPS = 24.0
 MAX_FPS = 70.0  # above this it is a slow-motion capture
 MAX_DURATION_GAP_S = 1.0
+# ISO 6709 as written by phones, e.g. "+18.5204+073.8567+560.000/"
+ISO6709 = re.compile(r"^([+-]\d{1,2}(?:\.\d+)?)([+-]\d{1,3}(?:\.\d+)?)")
+LOCATION_KEYS = ("com.apple.quicktime.location.ISO6709", "location")
 
 
 class VideoError(ValueError):
@@ -26,10 +30,22 @@ def probe(path: Path) -> dict:
             pts = [float(p.pts * p.time_base) for p in container.demux(stream) if p.pts is not None]
             duration = container.duration / av.time_base if container.duration else 0.0
             created = container.metadata.get("creation_time")
+            location = parse_location(container.metadata)
     except (av.error.FFmpegError, IndexError) as err:
-        raise VideoError(f"not a readable video file: {err}") from err
+        raise VideoError("not a readable video file; upload an .mp4 or .mov straight from the phone") from err
     meta = check_timestamps(sorted(pts), duration)
-    return {**meta, "recorded_at": created}
+    return {**meta, "recorded_at": created, "location": location}
+
+
+def parse_location(tags: dict) -> list[float] | None:
+    """[lat, lon] from the video's GPS tag, or None if it has no usable one."""
+    for key in LOCATION_KEYS:
+        found = ISO6709.match(tags.get(key, ""))
+        if found:
+            lat, lon = float(found[1]), float(found[2])
+            if -90 <= lat <= 90 and -180 <= lon <= 180 and (lat, lon) != (0.0, 0.0):
+                return [lat, lon]
+    return None
 
 
 def check_timestamps(pts: list[float], duration: float) -> dict:

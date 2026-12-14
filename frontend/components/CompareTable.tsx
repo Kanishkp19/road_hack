@@ -16,17 +16,19 @@ function Row({ name, change, scale, unit }: { name: string; change: Change; scal
 
 export function CompareTable({ siteId }: { siteId: number }) {
   const { data } = useApi<Comparison>(`/sites/${siteId}/compare`);
-  if (!data) return <p className="muted">Needs one finished “before” run and one finished “after” run.</p>;
+  if (!data) return <p className="muted">Needs one measured “before” video and one measured “after” video.</p>;
   return (
     <>
-      <table>
-        <thead><tr><th>After minus before</th><th>Change</th><th>90% interval</th></tr></thead>
-        <tbody>
-          <Row name="Mean speed" change={data.change.mean} scale={1} unit="km/h" />
-          <Row name="85th percentile" change={data.change.p85} scale={1} unit="km/h" />
-          <Row name="Share over limit" change={data.change.share_over_limit} scale={100} unit="points" />
-        </tbody>
-      </table>
+      <div className="scroll">
+        <table>
+          <thead><tr><th>After minus before</th><th>Change</th><th>90% interval</th></tr></thead>
+          <tbody>
+            <Row name="Mean speed" change={data.change.mean} scale={1} unit="km/h" />
+            <Row name="85th percentile" change={data.change.p85} scale={1} unit="km/h" />
+            <Row name="Share over limit" change={data.change.share_over_limit} scale={100} unit="points" />
+          </tbody>
+        </table>
+      </div>
       <p className="muted">
         This compares two videos. It shows the effect of a fix only if one was installed between them and traffic
         conditions were similar.

@@ -18,6 +18,13 @@ class NewSite(BaseModel):
     limit_kmh: int = Field(ge=10, le=120)
 
 
+class Location(BaseModel):
+    """A map pin for an existing site."""
+
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+
+
 class Calibration(BaseModel):
     """Two lines in image pixels and the measured distance between them."""
 

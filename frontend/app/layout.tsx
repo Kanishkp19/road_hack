@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Devanagari } from "next/font/google";
-import Link from "next/link";
+import { Barlow, Barlow_Semi_Condensed, Noto_Sans_Devanagari } from "next/font/google";
 import type { ReactNode } from "react";
+import { TopBar } from "@/components/TopBar";
 import "./globals.css";
+import "./components.css";
 
+const body = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body" });
+const display = Barlow_Semi_Condensed({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
 const devanagari = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--font-devanagari" });
 
 export const metadata: Metadata = {
@@ -13,14 +16,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={devanagari.variable}>
+    <html lang="en" className={`${body.variable} ${display.variable} ${devanagari.variable}`}>
       <body>
-        <header>
-          <strong>Gati Gawah</strong>
-          <Link href="/">Sites</Link>
-          <Link href="/map">Map</Link>
-        </header>
-        <main>{children}</main>
+        <TopBar />
+        <main className="container">{children}</main>
       </body>
     </html>
   );

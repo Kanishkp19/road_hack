@@ -25,19 +25,19 @@ export function UploadForm({ siteId }: { siteId: number }) {
   }
 
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} className="stack">
       <p className="muted">
         Film from a fixed, raised spot off the road, in normal video mode (1080p, 30 or 60 fps). Do not stand on the
         carriageway.
       </p>
-      <label>Video<input name="video" type="file" accept=".mp4,.mov,.m4v,video/*" required /></label>
-      <label>This run is
+      <label>Video (.mp4 or .mov)<input name="video" type="file" accept=".mp4,.mov,.m4v,video/*" required /></label>
+      <label>This video was taken
         <select name="label">
           <option value="before">Before a fix</option>
           <option value="after">After a fix</option>
         </select>
       </label>
-      <button type="submit" disabled={busy}>{busy ? "Uploading…" : "Upload"}</button>
+      <button type="submit" disabled={busy}>{busy ? "Uploading and checking…" : "Upload video"}</button>
       {error && <p className="error" role="alert">{error}</p>}
     </form>
   );

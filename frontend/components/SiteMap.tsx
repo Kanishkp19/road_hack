@@ -7,21 +7,25 @@ import { COLOURS, SCORE_TEXT, value } from "@/lib/format";
 import type { Site } from "@/lib/types";
 
 const INDIA: [number, number] = [22.5, 79];
+const MAX_FIT_ZOOM = 15;
 
 export default function SiteMap({ sites }: { sites: Site[] }) {
   const placed = sites.filter((s) => s.lat !== null && s.lon !== null);
-  const first = placed[0];
+  const points = placed.map((s): [number, number] => [s.lat!, s.lon!]);
+  const view = points.length
+    ? { bounds: points, boundsOptions: { maxZoom: MAX_FIT_ZOOM, padding: [48, 48] as [number, number] } }
+    : { center: INDIA, zoom: 5 };
   return (
-    <MapContainer className="map" center={first ? [first.lat!, first.lon!] : INDIA} zoom={first ? 11 : 5}>
+    <MapContainer className="map" {...view}>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
       {placed.map((s) => (
-        <CircleMarker key={s.id} center={[s.lat!, s.lon!]} radius={10}
-          pathOptions={{ color: COLOURS[s.score], fillOpacity: 0.8 }}>
+        <CircleMarker key={s.id} center={[s.lat!, s.lon!]} radius={11}
+          pathOptions={{ color: "#fff", weight: 3, fillColor: COLOURS[s.score], fillOpacity: 1 }}>
           <Popup>
             <Link href={`/sites/${s.id}`}>{s.name}</Link><br />
             {SCORE_TEXT[s.score]}
-            {s.latest?.stats && <><br />n {s.latest.stats.overall.n}, p85 {value(s.latest.stats.overall.p85)} km/h
+            {s.latest?.stats && <><br />{s.latest.stats.overall.n} vehicles, p85 {value(s.latest.stats.overall.p85)} km/h
               <br />{s.latest.created_at.slice(0, 10)}</>}
           </Popup>
         </CircleMarker>

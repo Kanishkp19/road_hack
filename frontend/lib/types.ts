@@ -34,6 +34,7 @@ export interface Run {
   status: "uploaded" | "processing" | "done" | "failed";
   error: string | null;
   recorded_at: string | null;
+  video_meta: { km_from_pin?: number } | null;
   created_at: string;
   stats: Stats | null;
 }

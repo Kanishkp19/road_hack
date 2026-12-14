@@ -10,11 +10,15 @@
 - Warnings for far or close lines; filming guidance; letter quotes the measured error with limits
 - 18 tests pass
 
+## Done (14 Dec, evening)
+- GPS: current location, place search and tap-to-pin (no API key); video GPS tag pins a site or warns if >500 m away
+- UI redesign; checked in browser at desktop and 375 px, `npm run build` passes, 23 tests pass
+
 ## RESUME HERE
-- User wants to talk about the tracker next (topic not yet given)
-- Then: map/GPS (read video location, warn if the pin differs), image/privacy items
+- User: test "Use my current location" and allow the permission; upload a real phone video with location on
 - User: submit docs/idea.md on Unstop; film own road; ride test
 - Verify IRC:99-2018 clauses in backend/fixes.json; Hindi review; deck and demo video (by 20 Dec 17:00)
+- Not built: deleting a site or video
 
 ## Local only (gitignored, not on GitHub)
 - data/clips (Pexels), data/vs13 (no stated licence), data/utfpr (research use), data/models
