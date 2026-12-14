@@ -3,25 +3,31 @@
 ## Done (14 Dec)
 - Repo, AGPL-3.0, idea doc draft (docs/idea.md)
 - Benchmark: YOLO26s CoreML, 48.9 fps over 10 min (README section 6)
-- Pipeline, privacy blur, validate.py, SQLite + FastAPI, Next.js app (EN/HI letter, map, compare)
-- 17 tests pass; end-to-end run in the browser; fresh-clone install, tests and build checked
+- Pipeline, privacy blur, SQLite + FastAPI, Next.js app (EN/HI letter, map, compare)
+- Speed accuracy (README section 6):
+  - VS13, one car: MAE 0.96 km/h over 21 passes (`python -m backend.evaluate_vs13`)
+  - UTFPR, many vehicles: 306/309 measured, MAE 2.65 km/h (`python -m backend.evaluate_utfpr`)
+- Warnings for far or close lines; filming guidance; letter quotes the measured error with limits
+- 18 tests pass
 
-- VS13 accuracy test: MAE 0.96 km/h over 21 passes (README section 6); far-line warning added
-- Demo video at data/demo/speed_demo.mp4 (local only)
-- UTFPR multi-vehicle test: 306/309 measured, MAE 2.65 km/h, motorbikes 9/10 (README section 6)
+## RESUME HERE
+- User wants to talk about the tracker next (topic not yet given)
+- Then: map/GPS (read video location, warn if the pin differs), image/privacy items
+- User: submit docs/idea.md on Unstop; film own road; ride test
+- Verify IRC:99-2018 clauses in backend/fixes.json; Hindi review; deck and demo video (by 20 Dec 17:00)
 
-## Next (RESUME HERE)
-- Next after speed: map/GPS (read video location, compare with pin), image/privacy items
-- User: submit docs/idea.md on Unstop
-- User: film own road (README "Filming"), then run it through the app
-- User: ride test -> docs/validation/ride.csv -> validate.py -> set VALIDATION in frontend/lib/letter.ts
-- Verify IRC:99-2018 clauses in backend/fixes.json; Hindi review; deck and demo video
+## Local only (gitignored, not on GitHub)
+- data/clips (Pexels), data/vs13 (no stated licence), data/utfpr (research use), data/models
+- data/demo/speed_demo.mp4 and how_it_works.mp4
 
 ## Gotchas
 - Pexels clip is shot from a moving vehicle: benchmark/blur only, speeds from it are meaningless
 - cv2 and av both bundle FFmpeg; macOS prints a duplicate-class warning
 - Two-wheeler plates sit high: blur lower 75% of the box
+- UTFPR .h264 files have no timestamps: 30.15 fps from the paper
+- UTFPR per-lane distances come from the authors' geometry; one lane reads low, one high
+- Smoothing the tracked point did not change accuracy
 
 ## Not done
-- Manual count recall check, night/rain/occlusion tests, annotated demo clip
+- Manual count recall check, night/rain/occlusion tests
 - Real slow-mo and time-lapse files never tested
