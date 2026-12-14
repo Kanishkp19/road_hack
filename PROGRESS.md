@@ -8,8 +8,10 @@
 
 - VS13 accuracy test: MAE 0.96 km/h over 21 passes (README section 6); far-line warning added
 - Demo video at data/demo/speed_demo.mp4 (local only)
+- UTFPR multi-vehicle test: 306/309 measured, MAE 2.65 km/h, motorbikes 9/10 (README section 6)
 
 ## Next (RESUME HERE)
+- Ask user: should the letter quote the UTFPR figure instead of the VS13 one?
 - User: submit docs/idea.md on Unstop
 - User: film own road (README "Filming"), then run it through the app
 - User: ride test -> docs/validation/ride.csv -> validate.py -> set VALIDATION in frontend/lib/letter.ts

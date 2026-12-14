@@ -99,6 +99,22 @@ Rerun it (the folder is 854 MB; the dataset states no licence, so it is not redi
 ```bash
 .venv/bin/python -m backend.evaluate_vs13 data/vs13/CitroenC4Picasso
 ```
+**Many vehicles.** Two videos of three-lane city traffic from the
+[UTFPR dataset](https://pessoal.dainf.ct.utfpr.edu.br/rminetto/projects/vehicle-speed/) (Luvizon, Nassu
+and Minetto; free for research use), with inductive-loop speeds. Road distance comes from the authors'
+lane geometry ([vehicle-dsm](https://github.com/dluvizon/vehicle-dsm), MIT), 3.8-4.2 m between lines.
+
+| Vehicles | Measured | Mean absolute error | Bias | Worst error | Within 5 km/h |
+|---|---|---|---|---|---|
+| All | 306 of 309 | 2.65 km/h | +0.64 km/h | 11.4 km/h | 90% |
+| Motorbikes | 9 of 10 | 1.48 km/h | +0.79 km/h | 3.9 km/h | 100% |
+
+- Lines were fixed before looking at any result. Speeds in this set are 16-62 km/h, daytime.
+- One lane reads about 2.7 km/h low and another about 2.3 km/h high, whatever the line position, which
+  points to the per-lane distance. Measure the distance where the vehicles actually drive.
+- To rerun, put `Set01_video01`/`Set02_video01` (`.h264`, `.xml`) and the repo's `lanes.xml` and
+  `matrix.txt` in one folder: `python -m backend.evaluate_utfpr data/utfpr`
+
 For your own ride test: `python -m backend.validate ride.csv` (protocol in `PLAN.md` section 10).
 
 ### Known limitations

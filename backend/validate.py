@@ -11,10 +11,10 @@ def errors(rows: list[tuple[float, float]]) -> dict:
     diffs = [tool - true for true, tool in rows]
     return {
         "n": len(diffs),
-        "mae": round(sum(map(abs, diffs)) / len(diffs), 2),
-        "bias": round(sum(diffs) / len(diffs), 2),
-        "max_error": round(max(map(abs, diffs)), 2),
-        "within_5": round(sum(abs(d) <= CLOSE_KMH for d in diffs) / len(diffs), 3),
+        "mae": round(float(sum(map(abs, diffs))) / len(diffs), 2),
+        "bias": round(float(sum(diffs)) / len(diffs), 2),
+        "max_error": round(float(max(map(abs, diffs))), 2),
+        "within_5": round(int(sum(abs(d) <= CLOSE_KMH for d in diffs)) / len(diffs), 3),
     }
 
 
