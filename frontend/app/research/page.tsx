@@ -25,6 +25,14 @@ const LIMITS = [
   "Plate blurring covers the lower part of each vehicle and can miss. Check pictures before sharing.",
 ];
 
+const CHECK_METHOD = [
+  "Minimum curve radius R = V² / 127(e+f), with f = 0.15 and e = 0.07 (0.10 in hills): IRC:73-1980.",
+  "Stopping sight distance from IRC:66-1976, and the set-back each bend needs for it (IRC:73-1980).",
+  "Flagging U-turns, merges and crossings near bends, and schools with no crossing within 100 m, are our own screening rules.",
+  "Radii come from a hand trace (about 10 to 15% error). Tested on synthetic roads only. Heights are not checked.",
+  "A screening aid, not a road safety audit (IRC:SP:88).",
+];
+
 function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
     <div className="scroll">
@@ -66,6 +74,10 @@ export default function Research() {
       <section className="stack">
         <h2>What we have not proven</h2>
         <ul className="bullets">{LIMITS.map((l) => <li key={l}>{l}</li>)}</ul>
+      </section>
+      <section className="stack">
+        <h2>Road check method</h2>
+        <ul className="bullets">{CHECK_METHOD.map((l) => <li key={l}>{l}</li>)}</ul>
       </section>
       <p className="small">
         Data: VS13 (Djukanovic, Bulatovic and Cavor, TELFOR 2022); UTFPR vehicle speed dataset (Luvizon, Nassu and

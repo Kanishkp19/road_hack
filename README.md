@@ -24,6 +24,15 @@ uploaded video carries a GPS tag, it pins an unpinned site, and a video recorded
 is flagged. No API key is needed: the map and search use OpenStreetMap, and only the words you search for are
 sent to it. Location works on `localhost` or HTTPS; browsers block it on a plain HTTP network address.
 
+**Road check (before a road opens).** On "Check a plan", trace a planned road on the map, mark U-turns,
+merges, crossings and schools, and pick the design speed. It flags bends tighter than the IRC:73-1980 minimum
+radius, gives the set-back each bend needs for the IRC:66-1976 stopping sight distance, and flags conflict
+points on or near a bend and schools without a crossing. The report prints, and each flagged spot can become a
+measurement site with one button. It is a **screening aid, not a road safety audit (IRC:SP:88)** or a design
+check. The conflict rule and the 100 m school-crossing distance are our own heuristics, radii from a hand trace
+carry about 10-15% error, heights and summits are not checked, and IRC:73-2023 has not been compared.
+It has been tested on synthetic roads only, not against a real design drawing.
+
 ## 3. How it works
 ```
 video -> PyAV (real frame times) -> YOLO26s + ByteTrack -> line crossings -> km/h

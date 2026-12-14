@@ -19,13 +19,18 @@
 - Deployment files (DEPLOY.md); Docker image never built. Frame skipping rejected (worse accuracy)
 - On-phone app: written into docs/idea.md as next phase only
 
+## Done (15 Dec, night): road check
+- `/check` page and `POST /roadcheck` built per PLAN_ROADCHECK.md; 23 targeted tests and typecheck pass
+- Checked in the browser with a synthetic bypass (throwaway database): findings, 40 km/h re-check, reload,
+  "Measure here", 375 px, print styles
+
 ## RESUME HERE
-- Build the road check: follow PLAN_ROADCHECK.md from section 9, step 1 (planned, not built)
+- User: trace a real road by hand on your phone (tapping was only tested by script); compare with a drawing if you get one
 - CPU-server accuracy untested (run it plugged in; it heats the laptop)
 - User: test "Use my current location" and allow the permission; upload a real phone video with location on
 - User: submit docs/idea.md on Unstop; film own road; ride test
 - Verify IRC:99-2018 clauses in backend/fixes.json; Hindi review; deck and demo video (by 20 Dec 17:00)
-- Not built: deleting a site or video
+- Not built: deleting a site or video; SUMO, flyover sight lines, roundabouts, drawing import, Hindi check report
 
 ## Local only (gitignored, not on GitHub)
 - data/clips (Pexels), data/vs13 (no stated licence), data/utfpr (research use), data/models

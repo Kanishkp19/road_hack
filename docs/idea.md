@@ -25,7 +25,7 @@ are never read.
 blurred photos (a few MB, not hundreds). That removes the server processing cost and keeps raw video on the
 phone. It needs the measuring code rewritten for mobile and its accuracy tested again; it is not built yet.
 
-**Next phase: check a road before it opens, measure it after it opens (planned, not built).**
+**Check a road before it opens, measure it after it opens (built; tested on synthetic layouts only).**
 - *Before opening:* a user traces a planned road, bypass, U-turn or junction on the map and enters its
   design speed. A rule check flags bends sharper than the IRC:73 minimum radius for that speed, the
   sight clearance each bend needs for the IRC:66 stopping sight distance, U-turns, merges or crossings
@@ -33,7 +33,7 @@ phone. It needs the measuring code rewritten for mobile and its accuracy tested 
   where, why, and what to change. It works from layout geometry, not video.
 - *After opening:* each flagged spot becomes a measurement site, and the video tracker above checks
   whether real speeds there match the design speed.
-- *Later:* traffic simulation (for example SUMO) to mark likely near-collision points; flyover and
+- *Later (not built):* traffic simulation (for example SUMO) to mark likely near-collision points; flyover and
   summit visibility; roundabouts.
 - It is a free screening aid, not a road safety audit (IRC:SP:88) and not a replacement for an engineer's
   design check; audits and professional design software already exist. Radii from a hand trace are
