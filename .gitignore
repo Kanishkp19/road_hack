@@ -1,0 +1,14 @@
+data/
+*.pt
+*.onnx
+*.mlpackage/
+*.mlmodel
+*.torchscript
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.next/
+.DS_Store
+.claude/
