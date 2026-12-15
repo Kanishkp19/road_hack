@@ -30,6 +30,7 @@ const CHECK_METHOD = [
   "Stopping sight distance from IRC:66-1976, and the set-back each bend needs for it (IRC:73-1980).",
   "Flagging U-turns, merges and crossings near bends, and schools with no crossing within 100 m, are our own screening rules.",
   "Radii come from a hand trace (about 10 to 15% error). Tested on synthetic roads only. Heights are not checked.",
+  "Driver simulation: 400 free-flowing drivers, speed through bends capped at 2.5 m/s² cornering, 2.5 s reaction, braking at 0.35 g. Our own assumptions, no queues; not SUMO.",
   "A screening aid, not a road safety audit (IRC:SP:88).",
 ];
 

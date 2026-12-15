@@ -33,8 +33,11 @@ phone. It needs the measuring code rewritten for mobile and its accuracy tested 
   where, why, and what to change. It works from layout geometry, not video.
 - *After opening:* each flagged spot becomes a measurement site, and the video tracker above checks
   whether real speeds there match the design speed.
-- *Later (not built):* traffic simulation (for example SUMO) to mark likely near-collision points; flyover and
-  summit visibility; roundabouts.
+- *Simulation (built, simple):* 400 simulated free-flowing drivers estimate the speed through each bend and the share
+  who could not stop for a conflict point hidden by a bend, with and without the set-back kept clear. It is our own
+  model with assumed driver behaviour, not calibrated to Indian traffic.
+- *Later (not built):* SUMO with queues, overtaking and surrogate safety measures; flyover and summit visibility;
+  roundabouts.
 - It is a free screening aid, not a road safety audit (IRC:SP:88) and not a replacement for an engineer's
   design check; audits and professional design software already exist. Radii from a hand trace are
   estimates, so findings must be checked against the design drawings.

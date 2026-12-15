@@ -24,13 +24,17 @@
 - Checked in the browser with a synthetic bypass (throwaway database): findings, 40 km/h re-check, reload,
   "Measure here", 375 px, print styles
 
+## Done (15 Dec, later): driver simulation
+- `backend/trafficsim.py`: Monte Carlo of drivers (own model, not SUMO); bend p85 speeds and stop outcomes at U-turns/merges/crossings, as built vs set-back kept clear; shown in the report; 26 targeted tests pass, typecheck passes
+- Checked in the browser on a real OSM ghat road (NH 181 near Coonoor)
+
 ## RESUME HERE
 - User: trace a real road by hand on your phone (tapping was only tested by script); compare with a drawing if you get one
 - CPU-server accuracy untested (run it plugged in; it heats the laptop)
 - User: test "Use my current location" and allow the permission; upload a real phone video with location on
 - User: submit docs/idea.md on Unstop; film own road; ride test
 - Verify IRC:99-2018 clauses in backend/fixes.json; Hindi review; deck and demo video (by 20 Dec 17:00)
-- Not built: deleting a site or video; SUMO, flyover sight lines, roundabouts, drawing import, Hindi check report
+- Not built: deleting a site or video; real SUMO (queues, overtaking), flyover sight lines, roundabouts, drawing import, Hindi check report
 
 ## Local only (gitignored, not on GitHub)
 - data/clips (Pexels), data/vs13 (no stated licence), data/utfpr (research use), data/models

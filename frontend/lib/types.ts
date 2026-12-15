@@ -132,6 +132,18 @@ export interface Finding {
   basis: string;
 }
 
+export interface StopOutcome {
+  sight_m: number;
+  hard_brake: number;
+  cannot_stop: number;
+}
+
+export interface Simulation {
+  drivers: number;
+  bends: { id: number; p85_kmh: number; share_over_safe: number }[];
+  conflicts: { kind: FeatureKind; chainage_m: number; built: StopOutcome; cleared: StopOutcome }[];
+}
+
 export interface CheckResult {
   length_m: number;
   design: { speed_kmh: number; ssd_m: number; r_min_m: number; e: number; f: number; n_m: number };
@@ -139,4 +151,5 @@ export interface CheckResult {
   findings: Finding[];
   warnings: string[];
   disclaimer: string;
+  simulation: Simulation;
 }

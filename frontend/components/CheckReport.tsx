@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PrintButton } from "@/components/PrintButton";
 import { postJson } from "@/lib/api";
-import { COLOURS } from "@/lib/format";
-import { km, RULE_TEXT, SEVERITY_SCORE, SEVERITY_TEXT, STATUS_SCORE, STATUS_TEXT } from "@/lib/roadcheck";
-import type { Bend, CheckResult, Finding, LatLon, RoadPlan, Site } from "@/lib/types";
+import { COLOURS, percent } from "@/lib/format";
+import { FEATURE_TEXT, km, RULE_TEXT, SEVERITY_SCORE, SEVERITY_TEXT, STATUS_SCORE, STATUS_TEXT } from "@/lib/roadcheck";
+import type { Bend, CheckResult, Finding, LatLon, RoadPlan, Simulation, Site } from "@/lib/types";
 
 const NAME_LIMIT = 120;
 type Measure = (what: string, chainage: number, at: LatLon, school?: boolean) => void;
@@ -59,7 +59,7 @@ function Tiles({ result }: { result: CheckResult }) {
   );
 }
 
-function BendRow({ bend: b, need, measure, busy }: { bend: Bend; need: number; measure: Measure; busy: boolean }) {
+function BendRow({ bend: b, need, p85, measure, busy }: { bend: Bend; need: number; p85?: number; measure: Measure; busy: boolean }) {
   const middle = (b.start_m + b.end_m) / 2;
   return (
     <tr>
@@ -70,6 +70,7 @@ function BendRow({ bend: b, need, measure, busy }: { bend: Bend; need: number; m
       <td>{Math.round(need)} m</td>
       <td>{tag(STATUS_SCORE[b.status], STATUS_TEXT[b.status])}</td>
       <td>{b.safe_speed_kmh} km/h</td>
+      <td>{p85 === undefined ? "–" : `${p85} km/h`}</td>
       <td>{b.setback_m} m{b.setback_exact ? "" : " *"}</td>
       <td className="no-print">
         <MeasureButton busy={busy} onClick={() => measure(`bend ${b.id}`, middle, b.path[Math.floor(b.path.length / 2)])} />
@@ -85,11 +86,12 @@ function BendTable({ result, measure, busy }: { result: CheckResult; measure: Me
       <div className="scroll">
         <table>
           <thead><tr>
-            {["Bend", "From km", "Turns", "Radius", "Needed", "Status", "Safe speed", "Set-back"].map((h) => <th key={h}>{h}</th>)}
+            {["Bend", "From km", "Turns", "Radius", "Needed", "Status", "Safe speed", "Simulated p85", "Set-back"].map((h) => <th key={h}>{h}</th>)}
             <th className="no-print"></th>
           </tr></thead>
           <tbody>
-            {result.bends.map((b) => <BendRow key={b.id} bend={b} need={result.design.r_min_m} measure={measure} busy={busy} />)}
+            {result.bends.map((b) => <BendRow key={b.id} bend={b} need={result.design.r_min_m}
+              p85={result.simulation.bends.find((s) => s.id === b.id)?.p85_kmh} measure={measure} busy={busy} />)}
           </tbody>
         </table>
       </div>
@@ -123,6 +125,34 @@ function Findings({ findings, measure, busy }: { findings: Finding[]; measure: M
   );
 }
 
+function Drivers({ sim }: { sim: Simulation }) {
+  if (!sim.conflicts.length) return <p className="muted">Mark a U-turn, merge or crossing to see whether drivers could stop for it.</p>;
+  return (
+    <>
+      <div className="scroll">
+        <table>
+          <thead><tr>
+            {["Point", "From km", "Sight as built", "Cannot stop", "Hard braking", "Sight if set-back kept clear",
+              "Cannot stop", "Hard braking"].map((h, i) => <th key={i}>{h}</th>)}
+          </tr></thead>
+          <tbody>
+            {sim.conflicts.map((c, i) => (
+              <tr key={i}>
+                <th scope="row">{FEATURE_TEXT[c.kind]}</th><td>{km(c.chainage_m)}</td>
+                <td>{c.built.sight_m} m</td><td>{percent(c.built.cannot_stop)}</td><td>{percent(c.built.hard_brake)}</td>
+                <td>{c.cleared.sight_m} m</td><td>{percent(c.cleared.cannot_stop)}</td><td>{percent(c.cleared.hard_brake)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="small">If a vehicle is turning or a person is crossing when a driver arrives, this share of the
+        {" "}{sim.drivers} simulated drivers could not stop in time (or needed hard braking). "As built" assumes walls,
+        crops or buildings at the road edge on the inside of bends; the other column assumes the set-back is kept clear.</p>
+    </>
+  );
+}
+
 function Method({ result }: { result: CheckResult }) {
   return (
     <>
@@ -131,7 +161,7 @@ function Method({ result }: { result: CheckResult }) {
         the design drawing. Minimum radius R = V² / 127(e+f) (IRC:73-1980 para 9.4.1). Stopping sight distance from
         IRC:66-1976 Table 1 (same as IRC:73-1980 Table 11), for eye height 1.2 m and object height 0.15 m; published
         design values are used. Set-back per IRC:73-1980 para 9.7.2. IRC:73-2023 exists and has not been checked.
-        Conflict and school rules are our own screening heuristics. Heights, summits and gradients are not checked.
+        Conflict and school rules are our own screening heuristics. The driver simulation is a simple model of ours (400 free-flowing drivers, no queues or overtaking; speeds, cornering comfort and reaction time are assumptions, not measurements) and is not SUMO. Heights, summits and gradients are not checked.
         Map data © OpenStreetMap contributors.</p>
     </>
   );
@@ -155,6 +185,8 @@ export function CheckReport({ plan, result }: { plan: RoadPlan; result: CheckRes
         <BendTable result={result} measure={measure} busy={busy} />
         <h3>Findings</h3>
         <Findings findings={result.findings} measure={measure} busy={busy} />
+        <h3>Simulated drivers</h3>
+        <Drivers sim={result.simulation} />
         <Method result={result} />
       </article>
     </section>

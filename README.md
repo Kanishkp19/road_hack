@@ -28,7 +28,10 @@ sent to it. Location works on `localhost` or HTTPS; browsers block it on a plain
 merges, crossings and schools, and pick the design speed. It flags bends tighter than the IRC:73-1980 minimum
 radius, gives the set-back each bend needs for the IRC:66-1976 stopping sight distance, and flags conflict
 points on or near a bend and schools without a crossing. The report prints, and each flagged spot can become a
-measurement site with one button. It is a **screening aid, not a road safety audit (IRC:SP:88)** or a design
+measurement site with one button. A small built-in driver simulation (400 free-flowing drivers, our own model, not
+SUMO) estimates the speed drivers will take through each bend and how many could not stop for a U-turn, merge or
+crossing hidden by a bend, as built and with the set-back kept clear. Its behaviour numbers are assumptions; no queues
+or overtaking. It is a **screening aid, not a road safety audit (IRC:SP:88)** or a design
 check. The conflict rule and the 100 m school-crossing distance are our own heuristics, radii from a hand trace
 carry about 10-15% error, heights and summits are not checked, and IRC:73-2023 has not been compared.
 It has been tested on synthetic roads only, not against a real design drawing.
