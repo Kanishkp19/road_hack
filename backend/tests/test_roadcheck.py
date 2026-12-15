@@ -100,3 +100,26 @@ def test_api():
     for bad in ({"road": [ORIGIN]}, {"design_speed_kmh": 70}, {"road": [ORIGIN, (13.00009, 80.2)]},
                 {"road": [ORIGIN, (95, 80.2)]}):
         assert client.post("/roadcheck", json={**plan(), **bad}).status_code == 422
+
+
+def sim(speed=80, s=None):
+    result = rc.check(plan(speed=speed, features=[("uturn", s)] if s else []))["simulation"]
+    return result["conflicts"][0] if s else result
+
+
+def test_simulation_is_repeatable_and_bend_speeds_are_capped():
+    first = sim()
+    assert first == sim()
+    [bend] = first["bends"]
+    assert bend["p85_kmh"] < 65 and first["drivers"] == 400  # a 100 m bend caps an 80 km/h road
+
+
+def test_hidden_uturn_in_bend_is_dangerous_but_clearing_the_set_back_helps():
+    c = sim(80, 150 + 78)
+    assert c["built"]["cannot_stop"] > 0.9 and c["cleared"]["cannot_stop"] < 0.1
+    assert c["cleared"]["sight_m"] <= 120  # the set-back only guarantees one stopping distance
+
+
+def test_uturn_far_from_bends_is_not_a_problem():
+    c = sim(80, END + 300)
+    assert c["built"] == c["cleared"] and c["built"]["cannot_stop"] == 0

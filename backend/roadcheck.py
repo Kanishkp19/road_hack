@@ -5,6 +5,7 @@ A screening aid, not a road safety audit (IRC:SP:88). [H] marks our own heuristi
 from math import cos, floor, pi, sqrt
 
 from backend import alignment as al
+from backend import trafficsim
 
 SIDE_FRICTION = 0.15                                  # IRC:73-1980 para 9.4.1
 SUPERELEVATION = {"plain_rolling": 0.07, "hilly": 0.10}  # IRC:73-1980 para 9.3.1
@@ -129,8 +130,8 @@ def _school(s: float, crossings: list[float]) -> dict | None:
     }
 
 
-def _feature_rules(plan: dict, design: dict, rows: list[dict], line: list[al.Point], origin: al.Point) -> list:
-    placed = [(f["kind"], *al.project(line, al.to_xy(f["at"], origin))) for f in plan["features"]]
+def _feature_rules(plan: dict, design: dict, rows: list[dict], placed: list, line: list[al.Point],
+                   origin: al.Point) -> list:
     crossings = [s for kind, s, d in placed if kind == "crossing" and d <= OFF_ROAD_M]
     out = []
     for kind, s, offset in placed:
@@ -160,10 +161,14 @@ def check(plan: dict) -> dict:
         raise ValueError(f"trace a road between {MIN_LENGTH_M} m and {MAX_LENGTH_M // 1000} km long; "
                          f"this one is {length:.0f} m")
     design, taps = _design(plan), al.chainages(line)
-    rows = [_bend_row(i, b, plan, design, taps, origin) for i, b in enumerate(al.bends(line), 1)]
-    found = _curve_rule(rows, plan, design) + _feature_rules(plan, design, rows, line, origin)
+    found_bends = al.bends(line)
+    rows = [_bend_row(i, b, plan, design, taps, origin) for i, b in enumerate(found_bends, 1)]
+    placed = [(f["kind"], *al.project(line, al.to_xy(f["at"], origin))) for f in plan["features"]]
+    found = _curve_rule(rows, plan, design) + _feature_rules(plan, design, rows, placed, line, origin)
+    conflicts = [(k, s) for k, s, d in placed if k != "school" and d <= OFF_ROAD_M]
     findings = [{**f, "where": _where(origin, line, s)} for s, f in sorted(found, key=lambda x: x[0])]
     warnings = [f"Bend {r['id']} has only {r['traced_points']} traced points; add points every 10 to 20 m "
                 "for a reliable radius." for r in rows if r["status"] == "unsure"]
     return {"length_m": round(length, 1), "design": design, "bends": rows, "findings": findings,
-            "warnings": warnings, "disclaimer": DISCLAIMER}
+            "warnings": warnings, "disclaimer": DISCLAIMER,
+            "simulation": trafficsim.simulate(length, found_bends, rows, conflicts, design)}
