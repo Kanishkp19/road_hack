@@ -35,10 +35,13 @@ interface Props {
 
 export function FrameCanvas({ src, points, onAdd, onError }: Props) {
   const [size, setSize] = useState<Point | null>(null);
+  const measure = (img: HTMLImageElement) => setSize([img.naturalWidth, img.naturalHeight]);
   return (
     <div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" hidden onLoad={(e) => setSize([e.currentTarget.naturalWidth, e.currentTarget.naturalHeight])}
+      <img src={src} alt="" hidden onLoad={(e) => measure(e.currentTarget)}
+        // The image can finish loading before React attaches onLoad (page reload), so check it on mount too.
+        ref={(img) => { if (img?.complete && img.naturalWidth && !size) measure(img); }}
         onError={() => onError("Could not load the first frame. The raw video may already be deleted.")} />
       {!size && <p className="empty">Loading the first frame…</p>}
       {size && (

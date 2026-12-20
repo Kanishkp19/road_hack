@@ -2,7 +2,7 @@ import type { Stats } from "@/lib/types";
 
 const WIDTH = 900;
 const HEIGHT = 260;
-const TOP = 28;
+const TOP = 40;
 const BASE = 220;
 const BIN = 5;
 const PAD_BINS = 3;
