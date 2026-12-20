@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>Gati Gawah pitch deck</title>
+<style>
+@page{size:338mm 190mm;margin:0}
+*{box-sizing:border-box;margin:0;-webkit-print-color-adjust:exact}
+body{font:19pt/1.4 Helvetica,Arial,sans-serif;color:#171a21}
+section{width:338mm;height:190mm;padding:15mm 18mm;page-break-after:always;overflow:hidden;background:#f5f4f0;border-top:4mm solid #f2b705}
+h1{font-size:34pt;line-height:1.12;margin-bottom:7mm}
+h3{font-size:12pt;letter-spacing:1px;text-transform:uppercase;color:#8a6700;margin-bottom:2mm}
+ul{padding-left:6mm}li{margin-bottom:3.5mm}
+.two{display:flex;gap:11mm}.two>*{flex:1;min-width:0}
+img{width:100%;max-height:128mm;object-fit:contain;object-position:top;border-radius:3mm}
+.big{font-size:40pt;font-weight:700;color:#b3261e;line-height:1.1}
+.cards{display:flex;gap:6mm;margin-bottom:8mm}.cards div{flex:1;background:#fff;border-radius:3mm;padding:6mm}
+small{display:block;font-size:12pt;color:#5b616e;margin-top:4mm}
+</style>
+
+<section><h3>Gati Gawah (speed witness) · 1. Novelty</h3><h1>Anyone can bring measured speed evidence to the Road Safety Committee</h1>
+<div class="two"><ul>
+<li>Speed from video is not new. The <b>citizen-to-committee loop</b> is: film, measure, letter, fix, measure again.</li>
+<li>A phone and a tape replace a radar gun for a screening measurement.</li>
+<li><b>Before a road opens:</b> a layout check for sharp bends and hidden U-turns, crossings and schools.</li>
+<li>No number plate is ever read; faces and plate areas are blurred.</li></ul>
+<div><img src="img/traffic.jpg"><small>Test footage: UTFPR dataset (Luvizon, Nassu, Minetto), research use.</small></div></div></section>
+
+<section><h3>The problem · Safer Speeds on Rural Roads and Highways</h3><h1>A complaint without a number is easy to ignore</h1>
+<div class="cards"><div><p class="big">1,77,175</p>road deaths in India, 2024</div><div><p class="big">70.8%</p>of them rural</div>
+<div><p class="big">~70%</p>linked to over-speeding</div></div>
+<ul><li>Roads run past schools, markets and homes; two-wheeler riders (46.2% of deaths) and pedestrians (20.6%) are hit hardest.</li>
+<li>The District Road Safety Committee usually has no measured speed for the spot a villager complains about.</li></ul>
+<small>Source: MoRTH Road Accidents in India 2024, as reported by PolicyEdge.</small></section>
+
+<section><h3>2. The solution</h3><h1>Film, mark two lines, get proof</h1>
+<div class="two"><ul>
+<li><b>Film</b> the road from a fixed phone.</li>
+<li><b>Mark</b> two lines and enter the taped distance.</li>
+<li><b>Measure:</b> YOLO26 detects, ByteTrack follows, line crossing times give km/h.</li>
+<li><b>Report:</b> p85, share over limit, evidence stills, CSV, map colour.</li>
+<li><b>Act:</b> suggested calming and a letter in English or Hindi.</li>
+<li>Users: residents, school committees, NGOs, district road safety teams.</li></ul>
+<div><img src="img/lines.jpg"><small>Test footage: VS13 dataset (Djukanovic, Bulatovic, Cavor, 2022).</small></div></div></section>
+
+<section><h3>3. Current stage: working proof of concept</h3><h1>Built, running and tested on public footage</h1>
+<div class="two"><div><img src="img/results.jpg"><small>App output on 23 test passes of one car (VS13).</small></div><div><img src="img/letter.jpg"></div></div></section>
+
+<section><h3>3. Current stage: how accurate</h3><h1>Tested against known speeds</h1>
+<div class="cards"><div><p class="big">2.65</p>km/h mean error, 306 of 309 vehicles (UTFPR, 16-62 km/h)</div>
+<div><p class="big">90%</p>of those vehicles within 5 km/h</div><div><p class="big">0.96</p>km/h mean error, one car at 35-101 km/h (VS13, 21 passes)</div></div>
+<ul><li><b>Where it is weaker:</b> under 30 km/h reads about 4 km/h low; worst single error 11 km/h; lines far from the camera are worse.</li>
+<li><b>Not yet tested:</b> Indian village roads, night, rain, crowds, curves, tape-measure error.</li></ul></section>
+
+<section><h3>Also built: before a road opens</h3><h1>Screen the layout, then measure it after opening</h1>
+<div class="two"><ul><li>Trace the planned road on a map.</li><li>Flags bends tighter than IRC:73-1980 for the design speed and gives the sight set-back.</li>
+<li>Flags U-turns, merges and crossings hidden on bends, and schools without a crossing.</li>
+<li>One tap turns a flagged spot into a measurement site.</li>
+<li>A screening aid, <b>not a road safety audit</b>. Tested on synthetic layouts only.</li></ul>
+<img src="img/check.jpg"></div></section>
+
+<section><h3>4. Road safety impact</h3><h1>Lower speeds, fewer deaths, and a way to check</h1>
+<ul><li><b>Target at a treated spot:</b> p85 down to the posted limit and share over limit halved.</li>
+<li><b>Measure:</b> p85 and share over limit, before and after, each with a 90% bootstrap interval.</li>
+<li><b>Why it matters (WHO):</b> a 1% rise in mean speed raises fatal crash risk by about 4%; a pedestrian hit by a car is 4.5 times more likely to die at 65 than at 50 km/h.</li>
+<li><b>Safeguard:</b> under 50 vehicles is marked as a low sample, so weak evidence is not presented as strong.</li></ul></section>
+
+<section><h3>5. Feasibility and adoption</h3><h1>Cheap enough to start this week</h1>
+<ul><li><b>Who deploys:</b> school management committees, NGOs, District Road Safety Committees and DDHI teams.</li>
+<li><b>Cost:</b> no paid software or new hardware; a phone, a laptop and a measuring tape.</li>
+<li><b>Pilot:</b> one block; measure a few spots, send letters, re-measure after calming.</li>
+<li><b>Risk:</b> it is screening evidence, not for fines; the committee confirms before acting.</li></ul></section>
+
+<section><h3>6. Scalability</h3><h1>Beyond one road</h1>
+<ul><li>Open source (AGPL-3.0): any district can run it.</li><li>Every measured spot joins a colour-coded speed map.</li>
+<li>Can sit beside CoERS's Sanjaya / DDHI: crash locations there, field speed evidence here.</li>
+<li>Next: measure on the phone and upload only results and blurred stills, removing most server cost (not built).</li></ul></section>
+
+<section><h3>7. Team · 8. Roadmap</h3><h1>Who and what next</h1>
+<div class="two"><div><h3>Team</h3><ul><li>Kanishk Pandey: design and software.</li></ul></div>
+<div><h3>Roadmap</h3><ul><li>Film Indian village roads; check against a ride test and manual count.</li><li>Night, rain and auto-rickshaw testing.</li><li>Pilot with one school committee or NGO.</li><li>On-phone measuring.</li></ul></div>
+<div><h3>Support needed</h3><ul><li>A pilot district contact.</li><li>Engineer review of the IRC rules and suggestions.</li><li>A road design drawing to test the layout check.</li></ul></div></div></section>

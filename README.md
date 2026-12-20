@@ -153,7 +153,11 @@ For your own ride test: `python -m backend.validate ride.csv` (protocol in `PLAN
 - No accounts or authentication: run it locally only.
 
 ## 7. Demo and pitch
-To be added.
+- Demo video (86 s): `demo_video.mp4` in the submitted Google Drive folder
+- Pitch deck: [docs/deck.pdf](docs/deck.pdf)
+- Idea document: [docs/idea.pdf](docs/idea.pdf)
+- Code: https://github.com/Kanishkp19/road_hack
+- Sample data: [samples/](samples/README.md). The ZIP also carries the YOLO26s and face model weights.
 
 ## 8. Who built what
 Kanishk Pandey (team of one).

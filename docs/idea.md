@@ -48,6 +48,8 @@ with a before/after check. CoERS's Sanjaya/DDHI platform shows DRSCs where crash
 Gati Gawah adds field speed evidence for that spot and checks whether the fix worked.
 
 ## 6. Safety impact and how it is measured
+- Target outcome: at each treated spot, bring the 85th percentile speed down to the posted limit and halve the share
+  of vehicles over it. This is a target; no spot has been treated yet.
 - WHO: a 1% rise in mean speed raises fatal crash risk by about 4%; a pedestrian hit by a car is
   4.5 times more likely to die at 65 km/h than at 50 km/h.
 - Measure: change in p85 and in share over the limit between the "before" and "after" runs,
@@ -56,11 +58,15 @@ Gati Gawah adds field speed evidence for that spot and checks whether the fix wo
 ## 7. Evidence
 - India 2024 (MoRTH, as reported by PolicyEdge): 1,77,175 road deaths; 70.8% rural;
   two-wheeler users 46.2%; pedestrians 20.6%; over-speeding about 70%.
-- Our own field measurement from a village road: to be added after filming.
+- Tool test on public footage with known speeds: 306 of 309 vehicles measured, mean error 2.65 km/h, 90% within
+  5 km/h (UTFPR city traffic, 16-62 km/h, daytime); one car at 35-101 km/h, mean error 0.96 km/h (VS13).
+- Not yet done: a field measurement on an Indian village road.
 
 ## 8. Feasibility
 - Deployers: DRSCs, district DDHI teams, NGOs, school management committees.
-- Cost: no paid software. A phone, a measuring tape and a laptop.
+- Rough cost: no paid software or new hardware. A phone and a laptop that people already have, plus a measuring
+  tape (a few hundred rupees). A shared district server is possible later and is not costed or tested yet.
+- Pilot: one block, a school management committee or NGO measures a few spots before and after calming.
 - Built today: a working website (record or upload, results, letter, map). It runs on a laptop.
 - Open source under AGPL-3.0.
 
