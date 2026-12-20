@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXTRA = {
     "data/models/yolo26s.pt": "data/models/yolo26s.pt",
     "data/models/face_detection_yunet_2023mar.onnx": "data/models/face_detection_yunet_2023mar.onnx",
-    "data/clips/pexels_30850336.mp4": "samples/traffic_sample.mp4",
+    "data/clips/sample10s.mp4": "samples/traffic_sample.mp4",
 }
 PLACEHOLDER = "`demo_video.mp4` in the submitted Google Drive folder"
 

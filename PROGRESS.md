@@ -28,13 +28,14 @@
 - `backend/trafficsim.py`: Monte Carlo of drivers (own model, not SUMO); bend p85 speeds and stop outcomes at U-turns/merges/crossings, as built vs set-back kept clear; shown in the report; 26 targeted tests pass, typecheck passes
 - Checked in the browser on a real OSM ghat road (NH 181 near Coonoor)
 
+## Done (20 Dec): submission pack
+- submission/ (gitignored): idea PDF, PoC ZIP, demo video (86 s), deck PDF
+- Fixed: calibration frame stuck after reload; histogram limit label overlap
+
 ## RESUME HERE
-- User: trace a real road by hand on your phone (tapping was only tested by script); compare with a drawing if you get one
-- CPU-server accuracy untested (run it plugged in; it heats the laptop)
-- User: test "Use my current location" and allow the permission; upload a real phone video with location on
-- User: submit docs/idea.md on Unstop; film own road; ride test
-- Verify IRC:99-2018 clauses in backend/fixes.json; Hindi review; deck and demo video (by 20 Dec 17:00)
-- Not built: deleting a site or video; real SUMO (queues, overtaking), flyover sight lines, roundabouts, drawing import, Hindi check report
+- User, before 23:59 IST 20 Dec: upload submission/ to Google Drive (anyone with link can view), rebuild the ZIP with
+  `python3 docs/make_zip.py <video link>`, re-upload it, check links in a private window, submit on Unstop
+- Later: film an Indian village road, ride test, verify IRC:99-2018 clauses, Hindi review
 
 ## Local only (gitignored, not on GitHub)
 - data/clips (Pexels), data/vs13 (no stated licence), data/utfpr (research use), data/models
